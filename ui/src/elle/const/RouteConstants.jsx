@@ -28,6 +28,7 @@ import {
   Spellcheck,
   Translate
 } from '@mui/icons-material';
+import LinkIcon from '@mui/icons-material/Link';
 import WordlistIcon from '../resources/images/tools/sonaloend.png';
 import WordContextIcon from '../resources/images/tools/sona_kontekstis.png';
 import CollocatesIcon from '../resources/images/tools/naabersonad.png';
@@ -92,7 +93,8 @@ export const HashFragmentRouteConstants = {
   LINKS_INTRODUCTION: 'introduction',
   PUBLICATIONS_ARTICLES: 'articles',
   PUBLICATIONS_CONFERENCES_AND_WORKSHOPS: 'conferences-and-workshops',
-  PUBLICATIONS_GRADUATION_PAPERS: 'graduation-papers'
+  PUBLICATIONS_GRADUATION_PAPERS: 'graduation-papers',
+  PUBLICATIONS_MEDIA_COVERAGE: 'media_coverage'
 };
 
 export const ToolsDrawerList = [
@@ -204,6 +206,11 @@ export const AboutUsDrawerList = [
             text: 'common_articles',
             icon: <Article />,
             navigateTo: `${RouteConstants.PUBLICATIONS}#${HashFragmentRouteConstants.PUBLICATIONS_ARTICLES}`
+          },
+          {
+            text: 'common_media_coverage',
+            icon: <LinkIcon />,
+            navigateTo: `${RouteConstants.PUBLICATIONS}#${HashFragmentRouteConstants.PUBLICATIONS_MEDIA_COVERAGE}`
           }
         ]
       }
