@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Tab } from '@mui/material';
 import { TabContext, TabPanel } from '@mui/lab';
@@ -28,10 +27,14 @@ const infoContentMap = {
 };
 
 export default function Correction() {
-  const { reanalyzeIfStale, setSelectedSubTab } = useEditorContext();
+  const {
+    selectedTab: value,
+    setSelectedTab,
+    reanalyzeIfStale,
+    setSelectedSubTab
+  } = useEditorContext();
   const { t } = useTranslation();
   const { trackEvent } = useAnalytics();
-  const [value, setValue] = useState(tabValueMap.CORRECTOR);
 
   const tabValues = [
     <Tab
@@ -72,7 +75,7 @@ export default function Correction() {
   ];
 
   const handleChange = async (_, newValue) => {
-    setValue(newValue);
+    setSelectedTab(newValue);
     setSelectedSubTab(ToggleButtonCategories[newValue][0].value);
     trackEvent('Correction', 'main-tab-change', newValue);
     await reanalyzeIfStale();

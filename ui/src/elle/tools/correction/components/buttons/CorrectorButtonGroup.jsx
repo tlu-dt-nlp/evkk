@@ -7,13 +7,14 @@ import GenericTabs from '../../../../components/GenericTabs';
 import { useAnalytics } from '../../../../context/AnalyticsContext';
 
 export default function CorrectorButtonGroup({ selectedTab }) {
-  const { reanalyzeIfStale, setSelectedSubTab } = useEditorContext();
+  const { reanalyzeIfStale, selectedSubTab, setSelectedSubTab } = useEditorContext();
 
   const toggleButtons = ToggleButtonCategories[selectedTab];
 
   const { trackEvent } = useAnalytics();
 
-  const [value, setValue] = useState(toggleButtons[0].value);
+  // start from the context value, so a sub tab restored after navigating back is highlighted
+  const [value, setValue] = useState(selectedSubTab);
 
   const { t } = useTranslation();
 

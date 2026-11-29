@@ -45,19 +45,23 @@ export default function CorrectorInput({ tab }) {
     setText,
     selectedSubTab,
     text,
+    initialText,
     setErrorResponse,
-    setContent
+    setContent,
+    savedDocRef
   } = useEditorContext(state => ({
     errorResponse: state.errorResponse,
     setEditor: state.setEditor,
     setText: state.setText,
     selectedSubTab: state.selectedSubTab,
     text: state.text,
+    initialText: state.initialText,
     setErrorResponse: state.setErrorResponse,
     setContent: state.setContent
   }));
 
-  const initialTextRef = useRef(text);
+  // when coming back to the page, restore the editor exactly as it was left
+  const restoredDocRef = useRef(savedDocRef.current);
 
   const handleTextUpload = uploadedText => {
     setErrorResponse({});
@@ -77,7 +81,7 @@ export default function CorrectorInput({ tab }) {
         onTextUpdate: handleTextChange
       })
     ],
-    content: `<p>${text}</p>`,
+    content: restoredDocRef.current ?? `<p>${text}</p>`,
     editorProps: {
       handlePaste(view, event) {
         const plainText = event.clipboardData?.getData('text/plain');
@@ -148,20 +152,31 @@ export default function CorrectorInput({ tab }) {
   };
 
   useEffect(() => {
-    if (editor) setEditor(editor);
+    if (!editor) return;
+    setEditor(editor);
+    const saveDoc = ({ editor: e }) => {
+      savedDocRef.current = e.getJSON();
+    };
+    editor.on('transaction', saveDoc);
+    return () => {
+      editor.off('transaction', saveDoc);
+    };
   }, [editor]);
-
-  useEffect(() => {
-    initialTextRef.current = text;
-  }, [errorResponse]);
 
   useEffect(() => {
     if (!editor) return;
 
+    // the editor was created from the restored document, don't overwrite it
+    if (restoredDocRef.current) {
+      restoredDocRef.current = null;
+      return;
+    }
+
     const hasErrors = Object.keys(errorResponse).length > 0;
     if (!selectedSubTab || !hasErrors) return;
 
-    if (initialTextRef.current !== text) {
+    // the text was edited after the analysis, the markings no longer match it
+    if (initialText !== text) {
       replaceContent(text);
       return;
     }

@@ -33,7 +33,6 @@ import AppLayout from './elle/app/AppLayout';
 import NotFound from './elle/components/error/NotFound';
 import { AppShell } from './elle/app/AppShell';
 import Correction from './elle/tools/correction/Correction';
-import { EditorProvider } from './elle/tools/correction/providers/EditorProvider';
 import CorrectionNotAvailableAlert from './elle/tools/correction/components/CorrectionNotAvailableAlert';
 import ExerciseGeneratorForm from './elle/learn/exercise-generator/ExerciseGeneratorForm';
 
@@ -93,11 +92,7 @@ export const routes = [
           },
           {
             path: RouteConstants.CORRECTOR,
-            element: (
-              <EditorProvider>
-                <Correction />
-              </EditorProvider>
-            ),
+            element: <Correction />,
             handle: { crumb: () => ({ to: RouteConstants.CORRECTOR, translateKey: 'common_corrector' }) }
           },
           {

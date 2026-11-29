@@ -5,11 +5,14 @@ import { tabValueMap, ToggleButtonCategories } from '../constants/tabConfig';
 
 export const EditorContext = createContext();
 
+// Mounted in App.jsx, above the router, so the last result survives navigating to another page
+// (cleared on full page reload), same as the tool results on the tools page.
 export function EditorProvider({ children }) {
   const [editorValues, setEditorValues] = useState({
     text: '',
     content: '',
     initialText: '',
+    selectedTab: tabValueMap.CORRECTOR,
     selectedSubTab: ToggleButtonCategories[tabValueMap.CORRECTOR][0].value,
     errorResponse: {},
     editor: null
@@ -17,6 +20,8 @@ export function EditorProvider({ children }) {
   const { getCorrectorResult } = useGetCorrectorResult();
   const latestRequestIdRef = useRef(0);
   const pendingTextRef = useRef(null);
+  // the editor document as it was left, used to restore the editor when coming back to the page
+  const savedDocRef = useRef(null);
 
   const setText = newText => {
     setEditorValues(prev => ({ ...prev, text: newText }));
@@ -24,6 +29,10 @@ export function EditorProvider({ children }) {
 
   const setEditor = editor => {
     setEditorValues(prev => ({ ...prev, editor }));
+  };
+
+  const setSelectedTab = selectedTab => {
+    setEditorValues(prev => ({ ...prev, selectedTab }));
   };
 
   const setSelectedSubTab = selectedSubTab => {
@@ -52,6 +61,8 @@ export function EditorProvider({ children }) {
 
     // failed request, useFetch has already shown the error snackbar
     if (!result) return;
+    // the saved document has no markings for the new result, the editor rebuilds it from the result instead
+    savedDocRef.current = null;
     setEditorValues(prev => ({ ...prev, initialText: textToAnalyze, errorResponse: result }));
   };
 
@@ -66,8 +77,10 @@ export function EditorProvider({ children }) {
     () => ({
       editorValues,
       setEditorValues,
+      savedDocRef,
       setText,
       setEditor,
+      setSelectedTab,
       setSelectedSubTab,
       setErrorResponse,
       setContent,
