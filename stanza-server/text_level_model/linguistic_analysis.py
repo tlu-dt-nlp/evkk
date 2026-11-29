@@ -1,61 +1,63 @@
 # Original code created by Kais Allkivi
 
 import math
-import os
 import pandas as pd
 from joblib import load
 from text_abstraction_analyse import Utils
 from text_level_model.linguistic_functions import pos_count, pos_ratio, pos_ttr, feats_table, feat_ratio, count_cases, \
     curl_request, mtld_calc
+from text_level_model.model_config import MODEL_TYPES, TRAINING_SET_PATH, model_path
+from text_level_model.train import train
 
 utils = Utils()
 
-model_types = {
-    'lexical': {
-        "model": 'lex_model.joblib',
-        "scaler": 'lex_scaler.joblib',
-        "feats": ['lemma_count', 'RTTR', 'CVV', 'MTLD', 'S_abstr']},
-    'grammatical': {
-        "model": 'gram_model.joblib',
-        "scaler": 'gram_scaler.joblib',
-        "feats": ['n_cases', 'Nom', 'Tra', 'Plur', 'S_cases',
-                  'S_Nom', 'S_Tra', 'S_Plur', 'A_cases', 'A_Gen',
-                  'A_Tra', 'A_Sing', 'A_Plur', 'P_cases', 'P_Ela',
-                  'P_Prs', 'P_Dem', 'P_IntRel', 'V_Fin', 'V_Sing',
-                  'V_Neg', 'K_Post', 'D', 'J', 'S_Prop']},
-    'complexity': {
-        "model": 'complex_model.joblib',
-        "scaler": 'complex_scaler.joblib',
-        "feats": ['word_count', 'word_len', 'syllables']},
-    'error': {
-        "model": 'error_model.joblib',
-        "scaler": 'error_scaler.joblib',
-        "feats": ['errors_per_word', 'errors_per_sentence']},
-    'mixed': {
-        "model": 'mixed_model.joblib',
-        "scaler": 'mixed_scaler.joblib',
-        "feats": ['n_cases', 'Tra', 'Plur', 'S_cases', 'S_Plur',
-                  'A_cases', 'P_cases', 'P_Prs', 'P_Dem', 'P_IntRel',
-                  'V_Fin', 'lemma_count', 'RTTR', 'CVV', 'S_abstr',
-                  'MTLD', 'word_count', 'sent_count', 'word_len',
-                  'sent_len', 'SMOG', 'syllables', 'errors_per_word']}
-}
-
 # Feature value ranges of the training set. Texts outside these ranges (e.g. long subject texts)
 # make the models unreliable, so feature values are capped to these bounds before predicting.
-training_set = pd.read_csv(os.path.join(os.path.dirname(__file__), 'train_test.csv'))
-all_feats = sorted({feat for model_type in model_types.values() for feat in model_type["feats"]})
+training_set = pd.read_csv(TRAINING_SET_PATH)
+all_feats = sorted({feat for model_type in MODEL_TYPES.values() for feat in model_type["feats"]})
 feat_min = training_set[all_feats].min()
 feat_max = training_set[all_feats].max()
+
+
+def _read_models():
+    return {
+        model_type: (load(model_path(model_type, "model")), load(model_path(model_type, "scaler")))
+        for model_type in MODEL_TYPES
+    }
+
+
+def _models_match_config(models):
+    return all(
+        scaler.n_features_in_ == len(MODEL_TYPES[model_type]["feats"])
+        for model_type, (model, scaler) in models.items()
+    )
+
+
+def _load_models():
+    """
+    Loads the saved models once, rather than on every request. The image build trains them; they are
+    trained here only when they are missing or were saved with a different feature list (local runs).
+    """
+    try:
+        models = _read_models()
+        if _models_match_config(models):
+            return models
+    except FileNotFoundError:
+        pass
+
+    train()
+    return _read_models()
+
+
+models = _load_models()
 
 
 # Morphological tagging of input text
 def linguistic_analysis(model_type, feat_values):
     # Creating a dataframe based on the tagged output
 
-    model = load(model_types[model_type]["model"])
-    scaler = load(model_types[model_type]["scaler"])
-    features = model_types[model_type]["feats"]
+    model, scaler = models[model_type]
+    features = MODEL_TYPES[model_type]["feats"]
 
     dataframe = pd.DataFrame([feat_values])[features].fillna(0)
     dataframe = dataframe.clip(lower=feat_min[features], upper=feat_max[features], axis=1)

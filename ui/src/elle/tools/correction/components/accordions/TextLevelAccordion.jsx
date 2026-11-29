@@ -1,4 +1,4 @@
-import TextLevelAccordionInner from './TextLevelAccordionInner';
+import TextLevelOverall from './TextLevelOverall';
 import TextLevelCategoryAccordion from './TextLevelCategoryAccordion';
 import { accordionDetails } from '../../constants/tabValues';
 import { useTranslation } from 'react-i18next';
@@ -12,10 +12,7 @@ export default function TextLevelAccordion({ complexityAnswer }) {
         <div className="level-accordion-overall-value-label">
           {t(accordionDetails[0].label)}
         </div>
-        <TextLevelAccordionInner
-          complexityAnswer={complexityAnswer.mixed}
-          key="mixed"
-        />
+        <TextLevelOverall complexityAnswer={complexityAnswer.mixed} />
       </div>
       <div>
         <TextLevelCategoryAccordion

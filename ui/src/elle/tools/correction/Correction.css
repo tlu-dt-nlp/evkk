@@ -219,6 +219,47 @@
     margin-bottom: 0.5rem;
   }
 
+  /*
+   * A2 to C1 as one segmented scale. Every segment has the same size, so the progression reads left
+   * to right; the predicted level stands out in its colour (set inline) and bold text, which
+   * changes neither the height nor the alignment, while the other levels are grey.
+   */
+  .text-level-overall {
+    display: flex;
+    /* the larger predicted segment stays centred on the row */
+    align-items: center;
+    gap: 0.25rem;
+
+    .text-level-overall-level {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 3rem;
+      border-radius: 0.25rem;
+      font-size: 1rem;
+      background-color: #e0e0e0;
+      /* still readable on the grey (contrast about 5:1) */
+      color: #616161;
+
+      &:first-child {
+        border-radius: 0.75rem 0.25rem 0.25rem 0.75rem;
+      }
+
+      &:last-child {
+        border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
+      }
+
+      &.predicted {
+        font-size: 1.5rem;
+        font-weight: 700;
+        /* fractionally larger in the layout itself (not a transform), so the gaps stay the same */
+        flex-grow: 1.12;
+        height: 3.375rem;
+      }
+    }
+  }
+
   .levels-row {
     display: flex;
     flex-wrap: wrap;

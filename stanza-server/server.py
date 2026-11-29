@@ -17,10 +17,8 @@ from nlp import nlp_t, nlp_tp, nlp_tpl, nlp_all, nlp_ru_tp, nlp_ru_all
 from tasemehindaja import arvuta
 from text_abstraction_analyse import Utils
 from text_level_model.linguistic_analysis import linguistic_analysis, extract_features
-from text_level_model.train import train
 from vocabulary_marking_handlers import check_both_sentence_repetition
 
-train()
 utils = Utils()
 
 if os.environ.get("PYCHARM_DEBUG") == "1":

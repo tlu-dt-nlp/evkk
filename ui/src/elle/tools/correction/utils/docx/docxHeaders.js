@@ -67,6 +67,8 @@ export const buildTextLevelHeader = (errorResponse, t) => {
   if (!keeletase) return [];
 
   const pct = (p) => `${(p.value * 100).toFixed(0)}%`;
+  // probabilities are sorted, most likely first
+  const overallLevelIndex = keeletase.mixed?.probabilities?.[0]?.index;
 
   const overallRuns = [
     new TextRun({
@@ -75,9 +77,10 @@ export const buildTextLevelHeader = (errorResponse, t) => {
       size: HEADING_SIZE,
       bold: true
     }),
-    ...(keeletase.mixed?.probabilities?.map((p) =>
-      new TextRun({ text: ` ${t(textLevels[p.index])} ${pct(p)} `, font: FONT, size: SUBLABEL_SIZE, bold: true })
-    ) ?? [])
+    // only the level, as in the page: the subscores below carry the percentages
+    ...(overallLevelIndex === undefined ? [] : [
+      new TextRun({ text: t(textLevels[overallLevelIndex]), font: FONT, size: HEADING_SIZE, bold: true })
+    ])
   ];
 
   const tableRows = TEXT_LEVEL_DIMENSIONS
