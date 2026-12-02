@@ -3,6 +3,11 @@
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="ee.tlu.evkk.dal.dao.NoticeDao">
 
+  <!-- pages is a text[]: map it explicitly, ListTypeHandler is not registered globally -->
+  <resultMap id="noticeMap" type="ee.tlu.evkk.dal.dto.Notice" autoMapping="true">
+    <result property="pages" column="pages" typeHandler="ee.tlu.evkk.dal.batis.handler.ListTypeHandler" />
+  </resultMap>
+
   <sql id="columns">
     id,
     content_et,
@@ -17,14 +22,14 @@
     (_meta ->> 'updated_at')::timestamptz AS updated_at
   </sql>
 
-  <select id="findAll" resultType="ee.tlu.evkk.dal.dto.Notice">
+  <select id="findAll" resultMap="noticeMap">
     SELECT
     <include refid="columns" />
     FROM core.notice
     ORDER BY sort_order
   </select>
 
-  <select id="findActive" resultType="ee.tlu.evkk.dal.dto.Notice">
+  <select id="findActive" resultMap="noticeMap">
     <![CDATA[
     SELECT ]]><include refid="columns" /><![CDATA[
     FROM core.notice
@@ -34,7 +39,7 @@
     ]]>
   </select>
 
-  <select id="findById" resultType="ee.tlu.evkk.dal.dto.Notice">
+  <select id="findById" resultMap="noticeMap">
     SELECT
     <include refid="columns" />
     FROM core.notice
@@ -47,7 +52,7 @@
     VALUES (#{notice.contentEt},
             #{notice.contentEn},
             #{notice.severity},
-            #{notice.pages,javaType=java.util.List},
+            #{notice.pages,typeHandler=ee.tlu.evkk.dal.batis.handler.ListTypeHandler},
             #{notice.dismissible},
             #{notice.validFrom},
             #{notice.validTo},
@@ -60,7 +65,7 @@
     SET content_et     = #{notice.contentEt},
         content_en     = #{notice.contentEn},
         severity       = #{notice.severity},
-        pages          = #{notice.pages,javaType=java.util.List},
+        pages = #{notice.pages,typeHandler=ee.tlu.evkk.dal.batis.handler.ListTypeHandler},
         is_dismissible = #{notice.dismissible},
         valid_from     = #{notice.validFrom},
         valid_to       = #{notice.validTo}
