@@ -65,7 +65,7 @@
     SET content_et     = #{notice.contentEt},
         content_en     = #{notice.contentEn},
         severity       = #{notice.severity},
-        pages = #{notice.pages,typeHandler=ee.tlu.evkk.dal.batis.handler.ListTypeHandler},
+        pages          = #{notice.pages,typeHandler=ee.tlu.evkk.dal.batis.handler.ListTypeHandler},
         is_dismissible = #{notice.dismissible},
         valid_from     = #{notice.validFrom},
         valid_to       = #{notice.validTo}
