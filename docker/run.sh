@@ -60,7 +60,7 @@ for file in ./images/*.tar; do docker load -i "${file}"; done
 echo "Loading images done"
 
 echo "Starting postgres (no-op if already running)"
-docker stack deploy --resolve-image never -c compose/docker-compose.postgres.yml -c compose/docker-compose.yml "$STACK"
+docker stack deploy --resolve-image never -c compose/docker-compose.postgres.yml "$STACK"
 wait_until "postgres to be healthy" 300 postgres_healthy
 
 echo "Running database migrations"

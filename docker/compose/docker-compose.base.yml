@@ -52,6 +52,8 @@ services:
 
   ui:
     image: evkk-ui:${IMAGE_TAG:?IMAGE_TAG is not set}
+    # Passes SIGTERM on to the app, which would ignore it as PID 1 (see stanza-server)
+    init: true
     healthcheck:
       test: [ "CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5000/" ]
       interval: 15s
@@ -113,7 +115,12 @@ services:
 
   stanza-server:
     image: evkk-stanza-server:${IMAGE_TAG:?IMAGE_TAG is not set}
+    # Small init process as PID 1 that passes SIGTERM on to python: as PID 1 itself, python would ignore it and only be
+    # killed after the stop timeout (10s)
+    init: true
     environment:
+      # Replica number (1, 2, ...): the image pins replica N to CPU thread N, wrapping around past the server's thread
+      # count (see evkk-stanza-server.Dockerfile)
       - CPU_CORE={{.Task.Slot}}
     # Models are loaded before Flask starts listening
     healthcheck:
@@ -124,10 +131,9 @@ services:
       # Generous on purpose: a crash is still detected right away, this only delays noticing a task that never listens
       start_period: 1800s
     deploy:
-      # stop-first one replica at a time: the other 4 keep serving and no extra RAM is needed
+      # stop-first, a batch of replicas at a time (one by default): the others keep serving and no extra RAM is needed.
+      # Replica count and batch size (parallelism) per environment: docker-compose.demo.yml / docker-compose.prod.yml
       <<: *stop-first
-      mode: replicated
-      replicas: 5
       restart_policy:
         condition: any
         window: 120s
@@ -139,6 +145,8 @@ services:
 
   corrector-server:
     image: evkk-corrector-server:${IMAGE_TAG:?IMAGE_TAG is not set}
+    # Passes SIGTERM on to the app, which would ignore it as PID 1 (see stanza-server)
+    init: true
     healthcheck:
       test: [ "CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5200), 3)" ]
       interval: 15s
@@ -146,7 +154,9 @@ services:
       retries: 3
       start_period: 1800s
     deploy:
-      # stop-first: too big to run two copies at once, corrector is briefly unavailable during the update
+      # stop-first, one replica at a time: with a single replica (demo, see docker-compose.demo.yml) it is briefly
+      # unavailable during the update, with more (prod, see docker-compose.prod.yml) the others keep serving.
+      # Only background text processing (task-scheduler) and /api/texts/korrektuur use it
       <<: *stop-first
       restart_policy:
         condition: any
@@ -157,6 +167,8 @@ services:
 
   grammar-worker-server:
     image: evkk-grammar-worker-server:${IMAGE_TAG:?IMAGE_TAG is not set}
+    # Passes SIGTERM on to the app, which would ignore it as PID 1 (see stanza-server)
+    init: true
     healthcheck:
       test: [ "CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5400), 3)" ]
       interval: 15s
@@ -164,7 +176,9 @@ services:
       retries: 3
       start_period: 1800s
     deploy:
-      # stop-first: too big to run two copies at once, grammar checks are briefly unavailable during the update
+      # stop-first, a batch of replicas at a time (one by default): with a single replica (demo,
+      # see docker-compose.demo.yml) grammar checks are briefly unavailable during the update, with more
+      # (prod, see docker-compose.prod.yml) the others keep serving
       <<: *stop-first
       restart_policy:
         condition: any
@@ -175,6 +189,8 @@ services:
 
   klasterdaja:
     image: evkk-klasterdaja:${IMAGE_TAG:?IMAGE_TAG is not set}
+    # Passes SIGTERM on to the app, which would ignore it as PID 1 (see stanza-server)
+    init: true
     healthcheck:
       test: [ "CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 5100), 3)" ]
       interval: 15s

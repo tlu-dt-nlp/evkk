@@ -1,9 +1,26 @@
 version: "3.7"
 
+# Everything that must exist before the migrations run (see run.sh): the network, the secrets and Postgres.
+# run.sh deploys this file on its own first, so it can't depend on anything in the other compose files.
+
 networks:
   default:
     # Lets run.sh run the database migrations as a one-off container next to the running stack
     attachable: true
+
+secrets:
+  EVKK_DB_DATASOURCE_PASSWORD:
+    file: /srv/evkk/secrets/EVKK_DB_DATASOURCE_PASSWORD
+  EVKK_API_DATASOURCE_PASSWORD:
+    file: /srv/evkk/secrets/EVKK_API_DATASOURCE_PASSWORD
+  EVKK_TASK_SCHEDULER_DATASOURCE_PASSWORD:
+    file: /srv/evkk/secrets/EVKK_TASK_SCHEDULER_DATASOURCE_PASSWORD
+  HARID_CLIENT_ID:
+    file: /srv/evkk/secrets/HARID_CLIENT_ID
+  HARID_CLIENT_SECRET:
+    file: /srv/evkk/secrets/HARID_CLIENT_SECRET
+  JWT_TOKEN_SECRET:
+    file: /srv/evkk/secrets/JWT_TOKEN_SECRET
 
 services:
   postgres:

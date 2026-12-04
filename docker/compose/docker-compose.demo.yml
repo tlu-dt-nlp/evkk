@@ -1,15 +1,8 @@
 version: "3.7"
 
-secrets:
-  EVKK_DB_DATASOURCE_PASSWORD:
-    file: /srv/evkk/secrets/EVKK_DB_DATASOURCE_PASSWORD
-  EVKK_API_DATASOURCE_PASSWORD:
-    file: /srv/evkk/secrets/EVKK_API_DATASOURCE_PASSWORD
-  EVKK_TASK_SCHEDULER_DATASOURCE_PASSWORD:
-    file: /srv/evkk/secrets/EVKK_TASK_SCHEDULER_DATASOURCE_PASSWORD
-  HARID_CLIENT_ID:
-    file: /srv/evkk/secrets/HARID_CLIENT_ID
-  HARID_CLIENT_SECRET:
-    file: /srv/evkk/secrets/HARID_CLIENT_SECRET
-  JWT_TOKEN_SECRET:
-    file: /srv/evkk/secrets/JWT_TOKEN_SECRET
+# Demo-only overrides, merged over docker-compose.base.yml by run.sh (build.sh copies it as docker-compose.yml)
+
+services:
+  stanza-server:
+    deploy:
+      replicas: 5
