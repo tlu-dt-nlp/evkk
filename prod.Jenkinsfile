@@ -68,7 +68,7 @@ pipeline {
       }
     }
 
-    stage('Deploy') {
+    stage('Deploy to production') {
       steps {
         sshagent (credentials: ['deploy']) {
           sh "ssh -o StrictHostKeyChecking=no evkk@${DEPLOY_HOST} 'cd /opt/evkk/ && ./run.sh && docker system prune --force --volumes'"
