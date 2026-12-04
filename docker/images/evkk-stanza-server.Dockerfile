@@ -10,4 +10,7 @@ RUN pip install numpy \
 && pip install pydevd-pycharm~=252.27397.106
 
 COPY ./stanza-server/ /app/
-ENTRYPOINT taskset -c $((CPU_CORE)) python /app/server.py
+# Pins each replica to one core. Modulo the core count, so more replicas than cores share cores instead of failing to start.
+# sh is only needed to calculate the core; exec replaces it (and taskset replaces itself) with python, so python runs as
+# PID 1 and receives SIGTERM on docker stop.
+ENTRYPOINT ["sh", "-c", "exec taskset -c $((CPU_CORE % $(nproc))) python /app/server.py"]
