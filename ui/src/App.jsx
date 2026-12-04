@@ -7,6 +7,7 @@ import { routes } from './routes';
 import { theme } from './elle/const/StyleConstants';
 import { RootProvider } from './elle/context/RootContext';
 import { AnalyticsProvider } from './elle/context/AnalyticsContext';
+import { EditorProvider } from './elle/tools/correction/providers/EditorProvider';
 
 export const errorEmitter = new EventEmitter();
 export const loadingEmitter = new EventEmitter();
@@ -21,7 +22,9 @@ export default function App() {
         <ThemeProvider theme={theme}>
           <RootProvider>
             <AnalyticsProvider router={router}>
-              <RouterProvider router={router} />
+              <EditorProvider>
+                <RouterProvider router={router} />
+              </EditorProvider>
             </AnalyticsProvider>
           </RootProvider>
         </ThemeProvider>
