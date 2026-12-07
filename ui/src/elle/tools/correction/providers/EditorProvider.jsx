@@ -1,14 +1,11 @@
 import { createContext, useContext, useMemo, useRef, useState } from 'react';
-import { useGetCorrectorResult, useGetLanguageDetection } from '../../../hooks/service/ToolsService';
-import { ESTONIAN_LANGUAGE_CODE, GRAMMARCHECKER, LANGUAGE_DETECTION_MIN_PROBABILITY } from '../constants/constants';
+import { useGetCorrectorResult } from '../../../hooks/service/ToolsService';
+import { GRAMMARCHECKER } from '../constants/constants';
 import { tabValueMap, ToggleButtonCategories } from '../constants/tabConfig';
 import { useAnalytics } from '../../../context/AnalyticsContext';
+import { useLanguageCheck } from '../../../hooks/useLanguageCheck';
 
 export const EditorContext = createContext();
-
-const isNonEstonian = detection => detection?.keel
-  && detection.keel !== ESTONIAN_LANGUAGE_CODE
-  && detection.toenaosus >= LANGUAGE_DETECTION_MIN_PROBABILITY;
 
 export function EditorProvider({ children }) {
   const [editorValues, setEditorValues] = useState({
@@ -20,10 +17,9 @@ export function EditorProvider({ children }) {
     editor: null
   });
   const { getCorrectorResult } = useGetCorrectorResult();
-  const { getLanguageDetection } = useGetLanguageDetection();
+  const { checkLanguage, cancelLanguageCheck, languageWarning } = useLanguageCheck();
   const { trackToolAnalyze } = useAnalytics();
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [languageWarning, setLanguageWarning] = useState({ isOpen: false, language: null, text: null });
   const latestRequestIdRef = useRef(0);
   const pendingTextRef = useRef(null);
 
@@ -42,6 +38,7 @@ export function EditorProvider({ children }) {
   const setErrorResponse = errorResponse => {
     // drop the result of any request still in flight
     latestRequestIdRef.current++;
+    cancelLanguageCheck();
     pendingTextRef.current = null;
     setIsAnalyzing(false);
     setEditorValues(prev => ({ ...prev, errorResponse }));
@@ -51,25 +48,20 @@ export function EditorProvider({ children }) {
     setEditorValues(prev => ({ ...prev, content }));
   };
 
-  // a newer request has been sent, so the response of this one is stale
   const isStale = requestId => requestId !== latestRequestIdRef.current;
 
   // track: count in analytics only when the user clicks btn, not on automatic re-analysis after a tab switch
-  const analyzeText = async (textToAnalyze, { checkLanguage = false, track = false } = {}) => {
+  const analyzeText = async (textToAnalyze, { withLanguageCheck = false, track = false } = {}) => {
     const requestId = ++latestRequestIdRef.current;
     pendingTextRef.current = textToAnalyze;
     setIsAnalyzing(true);
 
     try {
-      if (checkLanguage) {
-        const detection = await getLanguageDetection({ tekst: textToAnalyze });
-        if (isStale(requestId)) return;
-
-        if (isNonEstonian(detection)) {
-          // keep pendingTextRef so that switching tabs does not analyse the text the user did not confirm
-          setLanguageWarning({ isOpen: true, language: detection.keel, text: textToAnalyze });
-          return;
-        }
+      if (withLanguageCheck) {
+        const canAnalyze = await checkLanguage(textToAnalyze);
+        if (!canAnalyze || isStale(requestId)) return;
+      } else {
+        cancelLanguageCheck();
       }
 
       if (track) trackToolAnalyze('corrector');
@@ -86,13 +78,11 @@ export function EditorProvider({ children }) {
     }
   };
 
-  const closeLanguageWarning = () => {
-    setLanguageWarning(prev => ({ ...prev, isOpen: false }));
-  };
-
   const confirmLanguageWarning = async () => {
-    closeLanguageWarning();
-    await analyzeText(languageWarning.text, { track: true });
+    if (!languageWarning) return;
+    const { text } = languageWarning;
+    cancelLanguageCheck();
+    await analyzeText(text, { track: true });
   };
 
   const reanalyzeIfStale = async () => {
@@ -116,9 +106,9 @@ export function EditorProvider({ children }) {
       isAnalyzing,
       languageWarning,
       confirmLanguageWarning,
-      closeLanguageWarning
+      cancelLanguageCheck
     }),
-    [editorValues, getCorrectorResult, getLanguageDetection, trackToolAnalyze, isAnalyzing, languageWarning]
+    [editorValues, getCorrectorResult, checkLanguage, cancelLanguageCheck, trackToolAnalyze, isAnalyzing, languageWarning]
   );
   return (
     <EditorContext.Provider value={value}>

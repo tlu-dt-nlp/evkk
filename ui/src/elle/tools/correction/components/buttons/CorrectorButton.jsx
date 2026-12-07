@@ -10,7 +10,7 @@ export default function CorrectorButton() {
   }));
 
   const handleClick = async () => {
-    await analyzeText(text, { checkLanguage: true, track: true });
+    await analyzeText(text, { withLanguageCheck: true, track: true });
   };
 
   return (

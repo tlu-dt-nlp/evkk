@@ -68,7 +68,6 @@ export const useGetCorrectorResult = () => {
 
 export const useGetLanguageDetection = () => {
   const { fetchData } = useFetch();
-  // on a server error return null without an error snackbar, so the analysis can still run
   const getLanguageDetection = useCallback(async body => {
     const url = '/api/texts/keeletuvastus';
     const request = { method: 'POST', body: JSON.stringify(body) };
