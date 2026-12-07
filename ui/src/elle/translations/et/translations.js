@@ -490,6 +490,8 @@ export const TRANSLATIONS_ET = {
   homepage_title: 'ELLE - Eesti keeleõppe ja -analüüsi keskkond õppijale, õpetajale ja teadlasele',
   homepage_title_explainer: 'ELLE pakub tekstikogusid ja tekstianalüüsi vahendeid eesti keele õppimiseks ja õpetamiseks nii teise keelena kui ka emakeelena, samuti keeleuurimiseks. Päringu abil saad leida huvipakkuvaid tekste Eesti vahekeele ehk õppijakeele korpusest (EVKK), mis sisaldab peamiselt eesti keele kui teise keele õppijate kirjutisi, aga ka emakeelse keelekasutuse näiteid ja akadeemilisi tekste. Tööriistad võimaldavad analüüsida ka omavalitud tekstide sõnavara ja grammatikat, kontrollida nende keerukust ja korrektsust ning hinnata keeleoskustaset.',
   input_field_tutorial_text: 'Siin kastis on võimalik sõnadel klõpsata. Klõpsates hkuvatakse valitud sõnad kollase taustaga.',
+  language_warning: 'Tekst ei paista olevat eestikeelne (tuvastatud keel: {{language}}). Rakendus on mõeldud eestikeelsete tekstide analüüsimiseks.',
+  language_warning_title: 'Kas soovid jätkata?',
   lemmas_filename: 'algvormid',
   lemmas_header_wordforms: 'Sõnavormid',
   links_academic_texts: 'Teadustekstid',

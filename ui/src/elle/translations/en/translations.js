@@ -490,6 +490,8 @@ export const TRANSLATIONS_EN = {
   homepage_title: 'ELLE - Estonian Language Learning, Teaching and Research Environment',
   homepage_title_explainer: 'ELLE offers text collections and text analysis tools for learning and teaching Estonian both as a second and native language, as well as for language research. The text query enables you to find materials from the Estonian Interlanguage Corpus (EIC) that mostly includes writings by learners of Estonian as a second language, but also examples of native language use and academic texts. Additionally, the tools allow you to analyse the vocabulary and grammar of self-selected texts, check their readability score and assess their language proficiency level.',
   input_field_tutorial_text: 'You can click on the words in this textbox. Clicking them will highlight the selected word.',
+  language_warning: 'The text does not appear to be in Estonian (detected language: {{language}}). The application is designed for analysing Estonian texts.',
+  language_warning_title: 'Do you want to continue?',
   lemmas_filename: 'base_forms',
   lemmas_header_wordforms: 'Word forms',
   links_academic_texts: 'Academic texts',

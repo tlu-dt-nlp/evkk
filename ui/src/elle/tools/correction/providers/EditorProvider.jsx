@@ -2,6 +2,8 @@ import { createContext, useContext, useMemo, useRef, useState } from 'react';
 import { useGetCorrectorResult } from '../../../hooks/service/ToolsService';
 import { GRAMMARCHECKER } from '../constants/constants';
 import { tabValueMap, ToggleButtonCategories } from '../constants/tabConfig';
+import { useAnalytics } from '../../../context/AnalyticsContext';
+import { useLanguageCheck } from '../../../hooks/useLanguageCheck';
 
 export const EditorContext = createContext();
 
@@ -15,6 +17,9 @@ export function EditorProvider({ children }) {
     editor: null
   });
   const { getCorrectorResult } = useGetCorrectorResult();
+  const { checkLanguage, cancelLanguageCheck, languageWarning } = useLanguageCheck();
+  const { trackToolAnalyze } = useAnalytics();
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const latestRequestIdRef = useRef(0);
   const pendingTextRef = useRef(null);
 
@@ -33,7 +38,9 @@ export function EditorProvider({ children }) {
   const setErrorResponse = errorResponse => {
     // drop the result of any request still in flight
     latestRequestIdRef.current++;
+    cancelLanguageCheck();
     pendingTextRef.current = null;
+    setIsAnalyzing(false);
     setEditorValues(prev => ({ ...prev, errorResponse }));
   };
 
@@ -41,18 +48,41 @@ export function EditorProvider({ children }) {
     setEditorValues(prev => ({ ...prev, content }));
   };
 
-  const analyzeText = async textToAnalyze => {
+  const isStale = requestId => requestId !== latestRequestIdRef.current;
+
+  // track: count in analytics only when the user clicks btn, not on automatic re-analysis after a tab switch
+  const analyzeText = async (textToAnalyze, { withLanguageCheck = false, track = false } = {}) => {
     const requestId = ++latestRequestIdRef.current;
     pendingTextRef.current = textToAnalyze;
-    const result = await getCorrectorResult({ tekst: textToAnalyze, model: GRAMMARCHECKER });
+    setIsAnalyzing(true);
 
-    // a newer request has been sent, this response is stale
-    if (requestId !== latestRequestIdRef.current) return;
-    pendingTextRef.current = null;
+    try {
+      if (withLanguageCheck) {
+        const canAnalyze = await checkLanguage(textToAnalyze);
+        if (!canAnalyze || isStale(requestId)) return;
+      } else {
+        cancelLanguageCheck();
+      }
 
-    // failed request, useFetch has already shown the error snackbar
-    if (!result) return;
-    setEditorValues(prev => ({ ...prev, initialText: textToAnalyze, errorResponse: result }));
+      if (track) trackToolAnalyze('corrector');
+      const result = await getCorrectorResult({ tekst: textToAnalyze, model: GRAMMARCHECKER });
+      if (isStale(requestId)) return;
+
+      pendingTextRef.current = null;
+      // on a failed request result is empty and useFetch has already shown the error snackbar
+      if (result) {
+        setEditorValues(prev => ({ ...prev, initialText: textToAnalyze, errorResponse: result }));
+      }
+    } finally {
+      if (!isStale(requestId)) setIsAnalyzing(false);
+    }
+  };
+
+  const confirmLanguageWarning = async () => {
+    if (!languageWarning) return;
+    const { text } = languageWarning;
+    cancelLanguageCheck();
+    await analyzeText(text, { track: true });
   };
 
   const reanalyzeIfStale = async () => {
@@ -72,9 +102,13 @@ export function EditorProvider({ children }) {
       setErrorResponse,
       setContent,
       analyzeText,
-      reanalyzeIfStale
+      reanalyzeIfStale,
+      isAnalyzing,
+      languageWarning,
+      confirmLanguageWarning,
+      cancelLanguageCheck
     }),
-    [editorValues, getCorrectorResult]
+    [editorValues, getCorrectorResult, checkLanguage, cancelLanguageCheck, trackToolAnalyze, isAnalyzing, languageWarning]
   );
   return (
     <EditorContext.Provider value={value}>
