@@ -16,17 +16,16 @@ import java.util.UUID;
 
 /**
  * Maps java.util.List to PostgreSQL arrays (text[], uuid[], int4[], int8[], bool[]) and back.
- * Registered globally for List in {@link ee.tlu.evkk.dal.DalConfiguration}:
+ * <p>
+ * Not registered globally (that would also auto-map every List field of every result type, even ones filled from
+ * non-array columns, e.g. JSON). Set it per column:
  * <ul>
- *   <li>reading: List properties of result objects are mapped automatically;</li>
- *   <li>writing: MyBatis resolves parameter handlers by the runtime class (ArrayList, List.of(...), ...), not by
- *   interface, so add the type hint: {@code #{notice.pages,javaType=java.util.List}}.</li>
+ *   <li>reading: {@code <result property="pages" column="pages" typeHandler="ee.tlu.evkk.dal.batis.handler.ListTypeHandler"/>};</li>
+ *   <li>writing: {@code #{notice.pages,typeHandler=ee.tlu.evkk.dal.batis.handler.ListTypeHandler}}.</li>
  * </ul>
  * <p>
  * The SQL array type is inferred from the first non-null element. An empty list is sent as text[],
- * so cast it explicitly in SQL (e.g. {@code #{ids}::uuid[]}) when binding an empty list to a non-text array.
- * <p>
- * Lists iterated with {@code <foreach>} are not affected, as their elements are bound one by one.
+ * so cast it explicitly in SQL (e.g. {@code #{ids,typeHandler=...}::uuid[]}) when binding an empty list to a non-text array.
  */
 public class ListTypeHandler extends BaseTypeHandler<List<?>> {
 

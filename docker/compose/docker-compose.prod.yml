@@ -1,15 +1,38 @@
 version: "3.7"
 
-secrets:
-  EVKK_DB_DATASOURCE_PASSWORD:
-    file: /srv/evkk/secrets/EVKK_DB_DATASOURCE_PASSWORD
-  EVKK_API_DATASOURCE_PASSWORD:
-    file: /srv/evkk/secrets/EVKK_API_DATASOURCE_PASSWORD
-  EVKK_TASK_SCHEDULER_DATASOURCE_PASSWORD:
-    file: /srv/evkk/secrets/EVKK_TASK_SCHEDULER_DATASOURCE_PASSWORD
-  HARID_CLIENT_ID:
-    file: /srv/evkk/secrets/HARID_CLIENT_ID
-  HARID_CLIENT_SECRET:
-    file: /srv/evkk/secrets/HARID_CLIENT_SECRET
-  JWT_TOKEN_SECRET:
-    file: /srv/evkk/secrets/JWT_TOKEN_SECRET
+# Prod-only overrides, merged over docker-compose.base.yml by run.sh (build.sh copies it as docker-compose.yml)
+
+services:
+  stanza-server:
+    deploy:
+      # Each replica is pinned to one CPU thread (see evkk-stanza-server.Dockerfile), so the CPU is the real limit here,
+      # not RAM. The server has 96 threads (2 x 24 cores, hyperthreaded): 80 replicas leave about 16 threads' worth for
+      # the other services (JVMs, grammar-worker, corrector, Postgres, ...) when every replica is busy.
+      # RAM: 80 x 4G reserved = 320G, 80 x 8G limit = 640G, well within 1 TiB.
+      replicas: 80
+      # Replicas replaced at the same time during a deploy (stop-first, so these are briefly unavailable).
+      # About a fifth of them: 5 batches instead of 80 one-by-one updates, while 64 keep serving.
+      update_config:
+        parallelism: 16
+      rollback_config:
+        parallelism: 16
+
+  # Writing evaluator: each analysis goes to a stanza replica (/keerukus-sonaliigid-mitmekesisus), which calls
+  # grammar-worker twice (grammar checker and speller, see stanza-server/grammar_fetches.py). Stateless, so the
+  # replicas share the requests.
+  # Not pinned to CPU threads, so they share the CPU with everything else: past a point more replicas only add RAM use.
+  # RAM: 8 x 25G limit = 200G. With stanza (640G) and corrector (30G) that's 870G of the 1 TiB at the limits.
+  grammar-worker-server:
+    deploy:
+      replicas: 8
+      # 2 at a time during a deploy (stop-first, about a fifth rounded up): 4 batches instead of 8, while 6 keep serving
+      update_config:
+        parallelism: 2
+      rollback_config:
+        parallelism: 2
+
+  # Only background text processing and /api/texts/korrektuur use it. 2 replicas so one keeps serving during a deploy
+  # (Swarm updates them one at a time, stop-first). RAM: 2 x 15G limit = 30G.
+  corrector-server:
+    deploy:
+      replicas: 2

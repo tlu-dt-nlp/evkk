@@ -70,7 +70,7 @@ pipeline {
       }
     }
 
-    stage('Deploy') {
+    stage('Deploy to demo') {
       steps {
         sh 'cd /opt/evkk && ./run.sh && docker system prune --force --volumes'
       }
