@@ -1,308 +1,430 @@
 export const theses = [
   {
-    content: 'Hindremäe, C.-E. (2024). <i>Kirjavahemärgivigade sünteesimine eesti keele grammatikakontrolliks</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.kodasma_2026',
+    href: 'https://digikogu.taltech.ee/et/Item/e196dc2a-b76c-4b3e-b0a6-c9ce50875c6e'
+  },
+  {
+    content: 'publications.theses.leonova_2026',
+    href: 'https://www.etera.ee/s/16VB8bL3yD'
+  },
+  {
+    content: 'publications.theses.ojala_2026',
+    href: 'https://www.etera.ee/s/kf26wD6Ced'
+  },
+  {
+    content: 'publications.theses.kalda_2025',
+    href: 'https://www.etera.ee/s/OIv7DFpBTJ'
+  },
+  {
+    content: 'publications.theses.hindremae_2024',
     href: 'https://www.etera.ee/s/rmph2HlEUS'
   },
   {
-    content: 'Kamarik, T. (2024). <i>Eestikeelse teksti automaathindaja kasutajaliidese arendus</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.kamarik_2024',
     href: 'https://www.etera.ee/s/lz5TSS3Sns'
   },
   {
-    content: 'Kukke, R. (2024). <i>Uus silbitamise lahendus ELLE tööriistade jaoks</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.kukke_2024',
     href: 'https://www.etera.ee/s/re6m1UfrsT'
   },
   {
-    content: 'Käpa, K. (2024). <i>Tekstiandmete visualiseerimine ELLE keeleõppekeskkonnas</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.kapa_2024',
     href: 'https://www.etera.ee/s/pIYyaaRRFk'
   },
   {
-    content: 'Niineorg, R. R. (2024). <i>Keeleoskustasemete statistika ELLE keeleõppekeskkonnas</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.niineorg_2024',
     href: 'https://www.etera.ee/s/TpROurQS0o'
   },
   {
-    content: 'Rünk, M. (2024). <i>Veaanalüsaator – veanäidete kuvamise rakendus ELLE keeleõppekeskkonnas</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.runk_2024',
     href: 'https://www.etera.ee/s/lqCUentQJO'
   },
   {
-    content: 'Kodasma, H. (2023). <i>Sõnade sageduse, konteksti ja naabersõnade otsing ELLE keeleõppekeskkonnas</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.kodasma_2023',
     href: 'https://www.etera.ee/s/eZ7hVnZNWx'
   },
   {
-    content: 'Rosenfeld, V. (2023). <i>Teksti automaathindaja brauserilaiendi arendus</i> [Diplomitöö, Haapsalu Kolledž].',
+    content: 'publications.theses.rosenfeld_2023',
     href: 'https://www.etera.ee/s/l5BHZzo0ST'
   },
   {
-    content: 'Vare, K. M. (2023). <i>Kõnesünteesi rakenduse arendus keeleõppijatele</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.vare_2023',
     href: 'https://www.etera.ee/s/ICLGtH2oeP'
   },
   {
-    content: 'Berner, S. (2022). <i>Eestikeelse teksti sõnavara mitmekesisuse mõõtmine</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.berner_2022',
     href: 'https://www.etera.ee/s/86HP71viN5'
   },
   {
-    content: 'Liiva, K. (2022). <i>Automaatne tekstianalüüs: Klastrileidja arendamise põhimõtted ja veebirakendus</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.liiva_2022',
     href: 'https://www.etera.ee/s/ouIdXtuhMx'
   },
   {
-    content: 'Petrov, H. (2022). <i>Rakendus võtmesõnade leidmiseks eestikeelsetest tekstidest</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.petrov_2022',
     href: 'https://www.etera.ee/s/lJUVYT21Wl'
   },
   {
-    content: 'Sepp, C. (2022). <i>Eestikeelse teksti keerukuse automaatne hindamine</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.sepp_2022',
     href: 'https://www.etera.ee/s/y4AfC43cJr'
   },
   {
-    content: 'Norak, K. (2021). <i>Õppijakeele korpuse virtuaalse õpikeskkonna prototüübi disain</i> [Magistritöö, Tallinna Ülikool].',
+    content: 'publications.theses.norak_2021',
     href: 'https://www.etera.ee/s/ywvp987Ket'
   },
   {
-    content: 'Tarvas, M. (2020). <i>Eesti vahekeele korpuse uue platvormi arendus ning teenuste liidestamine</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.tarvas_2020',
     href: 'https://www.etera.ee/s/xraMVgzZXU'
   },
   {
-    content: 'Kossinski, J. (2018). <i>Masinõppel rajaneva tarkvararakenduse loomine keeleoskustaseme ennustamiseks</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.kossinski_2018',
     href: 'https://www.etera.ee/s/2wo3d3Bx8b'
   },
   {
-    content: 'Voolaid, K. (2018). <i>Vene ja soome lähtekeelega õppijate eesti keele kasutusmustrid (B1-tase)</i> [Magistritöö, Tallinna Ülikool].',
+    content: 'publications.theses.voolaid_2018',
     href: 'https://www.etera.ee/zoom/41276/view'
   },
   {
-    content: 'Allkivi-Metsoja, K. (2016). <i>C1-tasemega eesti keele õppijate kirjalik keelekasutus võrdluses emakeelekõnelejatega: samalaadsusi ja nihkeid verbist paremal paiknevas kontekstis</i> [Magistritöö, Tallinna Ülikool].',
+    content: 'publications.theses.allkivi_metsoja_2016',
     href: 'https://www.etera.ee/s/I1PMiX2COn'
   },
   {
-    content: 'Hallik, V. (2016). <i>Eesti vahekeele korpuse klasteranalüüsi vahendite kasutamine teksti keeletaseme prognoosimisel</i> [Bakalaureusetöö, Tallinna Ülikool].',
+    content: 'publications.theses.hallik_2016',
     href: 'https://www.etera.ee/s/Rgd8RyF2rF'
   }
 ];
 
 export const conferences_workshops = [
   {
-    content: 'Allkivi-Metsoja, K.; Kamarik, T.; Kert, K.; Maine, S. (2024). ELLE text evaluator – a corpus-based tool for learning and teaching Estonian. <i>Book of abstracts. Learner Corpus Research, September 26-28, 2024, Tartu.</i> University of Tartu, 11.<br/>\n' +
-      '                               <a href="https://drive.google.com/file/d/14bwxK5IdnsZPJMmj_NKzMJHBh5C8WTDi/view?usp=sharing"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Slaidid</a>',
+    content: 'publications.conferences.gaitsenja_2026',
+    href: 'https://teaduskeelekeskus.weebly.com/uploads/7/6/0/5/76059873/xii_eesti_teaduskeelekonv_l%C3%BChitutvustused-toim_26-11-2026.pdf'
+  },
+  {
+    content: 'publications.conferences.aruvee_2026',
+    href: 'https://drive.google.com/file/d/1xnl0u9dpZEDn_bXkJffBNjLKdy3liWJc/view'
+  },
+  {
+    content: 'publications.conferences.aruvee_2026_2',
+    href: 'https://www.rakenduslingvistika.ee/wp-content/uploads/2026/04/ERY2026_teesid.pdf'
+  },
+  {
+    content: 'publications.conferences.allkivi_2025',
+    href: 'https://drive.google.com/file/d/1JIoPVnQ7JjWz_dSl9nmKLYFygoFsv7cl/view'
+  },
+  {
+    content: 'publications.conferences.aruvee_2025',
+    href: 'https://onlineexpo.com/en/6bscl/program/'
+  },
+  {
+    content: 'publications.conferences.aruvee_2025_2',
+    href: 'https://www.rakenduslingvistika.ee/wp-content/uploads/2025/04/ERY2025_teesid.pdf'
+  },
+  {
+    content: 'publications.conferences.allkivi_metsoja_2024',
     href: 'https://sisu.ut.ee/wp-content/uploads/sites/652/LCR2024_Book-of-abstracts_24.09.2024.pdf'
   },
   {
-    content: 'Allkivi-Metsoja, K.; Eslon, P.; Kamarik, T.; Kert, K.; Kippar, J.; Kodasma, H.; Maine, S.; Norak, K. (2024). ELLE – Estonian Language Learning and Analysis Environment. <i>The Baltic Digital Humanities Forum, April 25-26, 2024, Riga.</i>',
+    content: 'publications.conferences.allkivi_metsoja_2024_2',
     href: 'https://drive.google.com/file/d/102XcC9BwqHMo6y3i7wPik_2JNo0wxDTP/view'
   },
   {
-    content: 'Allkivi-Metsoja, K. (2024). Keeleoskustasemete statistiline mudeldamine: eesti keele õppijate A2–C1-taseme loovkirjutiste lingvistilised tunnused. <i>1. Eesti humanitaarteaduste aastakonverents, 10.–12. aprill 2024, Tallinn.</i> Tallinna Ülikool.<br/>\n' +
-      '                               <a href="https://drive.google.com/file/d/1RtFLWcPE2ViyKJTE4onSMKEMzFDCt87W/view?usp=sharing"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Slaidid</a>',
+    content: 'publications.conferences.allkivi_metsoja_2024_3',
     href: 'https://ehak.ee/arhiiv/ehak2024/paneelid/#h-7'
   },
   {
-    content: 'Allkivi, K.; Kodasma, H. (2024). Korpuspõhine keeleõppekeskkond: kellele ja milleks? <i>1. Eesti humanitaarteaduste aastakonverents, 10.–12. aprill 2024, Tallinn.</i> Tallinna Ülikool.<br/>\n' +
-      '                               <a href="https://drive.google.com/file/d/1XEVKoLCOXVqZSLYZWRfIbaQTP03h3LL4/view?usp=sharing"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Slaidid</a>',
+    content: 'publications.conferences.allkivi_2024',
     href: 'https://ehak.ee/arhiiv/ehak2024/paneelid/#h-10'
   },
   {
-    content: 'Eslon, P. (2023). Eestikeelsete akadeemiliste tekstide korpus. <i>IX mitmeteaduslik eesti teaduskeele konverents, 24. november 2023, Tallinn.</i>',
-    href: 'https://www.youtube.com/watch?v=Y5NTJuN072E'
+    content: 'publications.conferences.eslon_2023',
+    href: 'https://teaduskeelekeskus.weebly.com/uploads/7/6/0/5/76059873/ix_eesti_teaduskeelekonv_l%C3%BChitutvustused_22-11-2023.pdf'
   },
   {
-    content: 'Allkivi-Metsoja, K.; Liin, K.; Kert, K.; Maine, S. (2023). Veamärgendusega korpus grammatikakontrollija arenduseks ja testimiseks. <i>20. rakenduslingvistika konverents KEEL JA KEELEKASUTAJAD, 27.−28. aprill 2023, Tallinn.</i> Eesti Rakenduslingvistika Ühing, 11−12.<br/>\n' +
-      '                               <a href="https://www.youtube.com/watch?v=0j063ihI9EE"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Video</a><br/>\n' +
-      '                               <a href="https://www.rakenduslingvistika.ee/wp-content/uploads/2023/05/02_Allkivi-Metsoja_jt_Veamargendusega_korpus_grammatikakontrollija.pdf"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Slaidid</a>',
+    content: 'publications.conferences.allkivi_metsoja_2023',
     href: 'https://www.rakenduslingvistika.ee/wp-content/uploads/2023/04/ERY2023-teesid.pdf'
   },
   {
-    content: 'Eslon, P.; Kippar, J. (2023). Keelekasutusmustrid & kontekstid. <i>20. rakenduslingvistika konverents KEEL JA KEELEKASUTAJAD, 27.−28. aprill 2023, Tallinn.</i> Eesti Rakenduslingvistika Ühing, 12−13.<br/>\n' +
-      '                               <a href="https://www.youtube.com/watch?v=DbP9ivIYrVY"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Video</a><br/>\n' +
-      '                               <a href="https://www.rakenduslingvistika.ee/wp-content/uploads/2023/05/03_Eslon_Kippar_Keelekasutusmustrid_kontekstid1.pdf"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Slaidid</a>',
+    content: 'publications.conferences.eslon_2023_2',
     href: 'https://www.rakenduslingvistika.ee/wp-content/uploads/2023/04/ERY2023-teesid.pdf'
   },
   {
-    content: 'Luhtaru, A.; Fišel, M.; Liin, K.; Allkivi-Metsoja, K.; Kippar, J. (2023). Eesti keele õigekirja- ja grammatikakontroll: mudelite võrdlus ja kombineerimine. <i>20. rakenduslingvistika konverents KEEL JA KEELEKASUTAJAD, 27.−28. aprill 2023, Tallinn.</i> Eesti Rakenduslingvistika Ühing, 16−18.<br/>\n' +
-      '                               <a href="https://www.youtube.com/watch?v=-cYqnaIooRQ"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Video</a><br/>\n' +
-      '                               <a href="https://www.rakenduslingvistika.ee/wp-content/uploads/2023/05/05_Luhtaru_Allkivi-Metsoja_Eesti_keele_oigekirja-grammatikakontroll.pdf"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Slaidid</a>',
+    content: 'publications.conferences.luhtaru_2023',
     href: 'https://www.rakenduslingvistika.ee/wp-content/uploads/2023/04/ERY2023-teesid.pdf'
   },
   {
-    content: 'Allkivi-Metsoja, K.; Norak, K.; Kert, K.; Maine, S.; Eslon, P. (2022). Error Classification and Annotation of Learner Language for Developing Estonian Grammar Correction. <i>Shifts in language and culture: computational approaches to variation and change: 8th Estonian Digital Humanities Conference, October 5−7, 2022, Tallinn University.</i><br/>\n' +
-      '                               <a href="https://drive.google.com/file/d/1sNlcxysTRk8RzaFxm6ym82T4HcCYBaja/view?usp=sharing"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Slaidid</a>',
+    content: 'publications.conferences.allkivi_metsoja_2022',
     href: 'https://dh.org.ee/events/dhe2022/abstracts/presentations/allkivi-metsoja-norak-kert-maine-eslon/'
   },
   {
-    content: 'Kippar, J.; Kodasma, H.; Norak, K.; Allkivi-Metsoja, K. (2022). Word Analyser: A Tool for Estonian Language Learning and Text Analysis. <i>Shifts in language and culture: computational approaches to variation and change: 8th Estonian Digital Humanities Conference, October 5−7, 2022, Tallinn University.</i>',
+    content: 'publications.conferences.kippar_2022',
     href: 'https://dh.org.ee/events/dhe2022/abstracts/workshops-2022/kippar-kodasma-norak-allkivi-metsoja/'
   },
   {
-    content: 'Allkivi-Metsoja, K. (2022). Towards Interpretable Models for Text Classification: The case of Automated Writing Assessment. <i>2nd International Conference \'Language in the Human-Machine Era\', June 30−July 1, 2022, Jyväskylä.</i><br/><b>Video salasõna "LITHME-wac"</b>',
+    content: 'publications.conferences.allkivi_metsoja_2022_2',
     href: 'https://m3.jyu.fi/jyumv/ohjelmat/hum/kivi/lithme/2nd-international-conference-language-in-the-human-machine-era/thursday-b348-part-4/view'
   },
   {
-    content: 'Allkivi-Metsoja, K.; Norak, K. (2021). Part-of-Speech tagging and lemmatization of Estonian learner language. <i>Online workshop on Parts of Speech "Quantitative answers to qualitative questions? The challenge of ambiguity in corpus data", 18. mai 2021.</i> EKI, 3.<br/>\n' +
-      '                              <a href="https://www.youtube.com/playlist?list=PLfDCKnTgUT4GJffKuCxqW8lc3lwSGxOD1"\n' +
-      '                                 target="_blank"\n' +
-      '                                 rel="noopener noreferrer">Video</a>',
+    content: 'publications.conferences.allkivi_metsoja_2021',
     href: 'https://eki.ee/workshop-on-parts-of-speech/'
   },
   {
-    content: 'Allkivi-Metsoja, K.; Eslon, P. (2019). Estonian interlanguage corpus and automated assessment of proficiency in learner texts. <i>The 4th international conference Thinking, doing, learning: Usage based perspectives on second language learning. University of Jyväskylä, Finland, June 17−19, 2019.</i> Abstract Book, 63.',
+    content: 'publications.conferences.allkivi_metsoja_2019',
     href: 'https://www.academia.edu/108453212/The_4th_international_conference_Thinking_doing_learning_Usage_based_perspectives_on_second_language_learning'
   },
   {
-    content: 'Allkivi-Metsoja, K. (2019). Keeleoskustasemed: funktsionaalsest kirjeldusest lingvistilise mudelini. <i>18. rakenduslingvistika kevadkonverents EESTI KEELE AASTA: RAKENDUSLINGVISTIKA VAATENURK, 25.−26. aprill 2019, Tallinn.</i> Eesti Rakenduslingvistika Ühing, 7.',
+    content: 'publications.conferences.allkivi_metsoja_2019_2',
     href: 'https://www.rakenduslingvistika.ee/wp-content/uploads/2019/04/Teesid-2019-6.pdf'
   },
   {
-    content: 'Allkivi, K.; Eslon, P.; Trainis, J. (2017). Kontseptuaalselt sidusa mõistevara kujunemine: klasteranalüüs. 28−29. <i>Keel kui ökosüsteem. 16. rakenduslingvistika kevadkonverents 20.-21. aprill 2017, Tallinn.</i> Eesti Rakenduslingvistika Ühing, 28−29.',
+    content: 'publications.conferences.allkivi_2017',
     href: 'https://www.rakenduslingvistika.ee/wp-content/uploads/2016/04/Teesid-2017-3.pdf'
   },
   {
-    content: 'Allkivi, K. (2016). Verbist paremal ja vasakul paiknev kontekst C1-tasemega eesti keele õppijate ja emakeelekõnelejate kirjutistes. <i>XII muutuva keele päev. Ettekannete teesid. Tartu.</i> Tartu Ülikool, 18−19.',
+    content: 'publications.conferences.allkivi_2016',
     href: 'https://kimovar.ut.ee/wp-content/uploads/2016/10/MKP_2016_teesid.pdf'
   }
 ];
 
 export const publications = [
   {
-    content: 'Allkivi, K.; Eslon, P.; Kamarik, T.; Kert, K.; Kippar, J.; Kodasma, H.; Maine, S.; Norak, K. (2024). ELLE – Estonian Language Learning and Analysis Environment. <i>Baltic Journal of Modern Computing</i>, 12(4), 560−569. DOI: 10.22364/bjmc.2024.12.4.17.',
+    content: 'publications.articles.allkivi_2026',
+    href: 'https://doi.org/10.1016/j.jrt.2026.100162'
+  },
+  {
+    content: 'publications.articles.karjus_2026',
+    href: 'https://doi.org/10.48550/arXiv.2601.16314'
+  },
+  {
+    content: 'publications.articles.vainikko_2025',
+    href: 'https://aclanthology.org/2025.bea-1.72/'
+  },
+  {
+    content: 'publications.articles.allkivi_2024',
     href: 'https://doi.org/10.22364/bjmc.2024.12.4.17'
   },
   {
-    content: 'Allkivi-Metsoja, K.; Eslon, P.; Kippar, J. (2024). Keelekasutusreeglite tuletamine ja veatuvastus määrsõna sisaldavate sõnaliigijärjendite näitel. <i>Emakeele Seltsi aastaraamat</i>, 69, 9−34. DOI: 10.3176/esa69.01.',
+    content: 'publications.articles.allkivi_metsoja_2024',
     href: 'http://dx.doi.org/10.3176/esa69.01'
   },
   {
-    content: 'Allkivi-Metsoja, K.; Kippar, J. (2023). Spelling Correction for Estonian Learner Language. <i>Proceedings of the 24th Nordic Conference on Computational Linguistics.</i> ACL Anthology, 782–788.',
+    content: 'publications.articles.kodasma_2024',
+    href: 'https://www.google.com/url?q=https://www.tlu.ee/sites/default/files/Teadus/ULIOPILASTEKOGUMIK-2022_23pdf.pdf&sa=D&source=docs&ust=1775475675625787&usg=AOvVaw0Qyq4l2kH_Bm5LjTf7aeC6'
+  },
+  {
+    content: 'publications.articles.allkivi_metsoja_2023',
     href: 'https://aclanthology.org/2023.nodalida-1.79/'
   },
   {
-    content: 'Kert, K.; Rusak, S. (2023). Uued tuuled eesti keele õppimisel. <i>Õpetajate Leht.</i>',
-    href: 'https://opleht.ee/2023/06/uued-tuuled-eesti-keele-oppimisel/'
-  },
-  {
-    content: 'Petrov, H. (2023). Rakendus võtmesõnade leidmiseks eestikeelsetest tekstidest. E. Stern (Toim.). <i>Tallinna Ülikooli üliõpilaste 2021/2022. õppeaasta parimad teadustööd. Artiklite kogumik.</i> Tallinna Ülikool, 158-161.',
+    content: 'publications.articles.petrov_2023',
     href: 'https://www.tlu.ee/sites/default/files/TUKO/Tallinna%20Ülikooli%20üliõpilaste%202021-2022%20õppeaasta%20parimate%20teadustööde%20kogumik.pdf'
   },
   {
-    content: 'Allkivi-Metsoja, K. (2022). A2–C1-taseme eksamitekstide käändsõnakasutus. <i>Eesti Rakenduslingvistika Ühingu aastaraamat = Estonian papers in applied linguistics</i>, 18, 33−53. DOI: 10.5128/ERYa18.00.',
+    content: 'publications.articles.allkivi_metsoja_2022',
     href: 'http://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/aastaraamat/article/view/ERYa18.03'
   },
   {
-    content: 'Eslon, P. (2022). Leksika-grammatika piirimail: publitsistlike arvamuslugude keelekasutusmustrid. <i>Lähivõrdlusi. Lähivertailuja</i>, 32, 13−52. DOI: 10.5128/LV32.01.',
+    content: 'publications.articles.eslon_2022',
     href: 'http://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/view/LV32.01'
   },
   {
-    content: 'Norak, K. (2022). Õppijakeele korpuse virtuaalse õpikeskkonna prototüübi disain. <i>Tallinna Ülikooli üliõpilaste 2020/2021. õppeaasta parimad teadustööd. Artiklite kogumik.</i> Tallinna Ülikool, 15-18.',
+    content: 'publications.articles.norak_2022',
     href: 'https://www.tlu.ee/sites/default/files/TUKO/veeb/TLÜ_artiklikogumik_2022_par2.pdf'
   },
   {
-    content: 'Allkivi-Metsoja, K. (2021). Eesti keele A2–C1-taseme kirjalike tekstide võrdlev automaatanalüüs. <i>Lähivõrdlusi. Lähivertailuja</i>, 31, 13−59. DOI: 10.5128/LV31.01.',
+    content: 'publications.articles.allkivi_metsoja_2021',
     href: 'http://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/view/LV31.01'
   },
   {
-    content: 'Allkivi-Metsoja, K. (2021). Eesti keele õppija saab lasta arvutil oma keeleoskust hinnata. <i>ERR Novaator.</i>',
+    content: 'publications.articles.allkivi_metsoja_2021_2',
     href: 'https://novaator.err.ee/1608087832/eesti-keele-oppija-saab-lasta-arvutil-oma-keeleoskust-hinnata'
   },
   {
-    content: 'Eslon, P. (2021). Soome- ja venekeelsete õppijate A2- ja B1-taseme keelekasutusmustritest: varieeruvus vs. stereotüüpsus. <i>Lähivõrdlusi. Lähivertailuja</i>, 31, 90−113. DOI: 10.5128/LV31.03.',
+    content: 'publications.articles.eslon_2021',
     href: 'http://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/view/LV31.03'
   },
   {
-    content: 'Norak, K.; Põldoja, H. (2021). Designing a Virtual Learning Environment Based on a Learner Language Corpus. In: Zhou, Wanlei; Mu, Yi (Ed.). <i>Advances in Web-Based Learning – ICWL 2021.</i> (40−51). Cham: Springer. (Lecture Notes in Computer Science; 13103). DOI: 10.1007/978-3-030-90785-3_4.',
+    content: 'publications.articles.norak_2021',
     href: 'https://link.springer.com/chapter/10.1007/978-3-030-90785-3_4'
   },
   {
-    content: 'Eslon, P.; Kaivapalu, A.; Õim, K.; Kitsnik, M.; Gaitšenja, O.; Allkivi-Metsoja, K. (2021). <i>Eesti keele oskuse arenemine ja arendamine. Kirjalik õppijakeel.</i> EKSA.',
+    content: 'publications.articles.eslon_2021_2',
     href: 'https://www.digar.ee/arhiiv/en/books/177527'
   },
   {
-    content: 'Eslon, P.; Allkivi-Metsoja, K. (2018). Teksti keelekasutusmustrid ja lingvistiline klasteranalüüs. <i>Lähivõrdlusi. Lähivertailuja</i>, 28, 21−46. DOI: 10.5128/LV28.01.',
+    content: 'publications.articles.eslon_2018',
     href: 'http://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/view/LV28.01'
   },
   {
-    content: 'Eslon, P. (2017). Keelekasutusmustrid verbist paremal: morfosüntaktiline ja leksikaalsemantiline varieerumine. <i>Lähivõrdlusi. Lähivertailuja</i>, 27, 17−64. DOI: 10.5128/LV27.01.',
+    content: 'publications.articles.eslon_2017',
     href: 'http://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/view/LV27.01'
   },
   {
-    content: 'Eslon, P. (2017). Kasutuspõhise keelekäsitluse pedagoogiline perspektiiv. <i>Mäetagused</i>, 69, 221−246. DOI: 10.7592/MT2017.69.eslon.',
+    content: 'publications.articles.eslon_2017_2',
     href: 'https://www.folklore.ee/tagused/nr69/eslon.pdf'
   },
   {
-    content: 'Allkivi, K. (2016). C1-tasemega eesti keele õppijate ja emakeelekõnelejate kirjaliku keelekasutuse võrdlus verbialguliste tetragrammide näitel. <i>Lähivõrdlusi. Lähivertailuja</i>, 26, 54−83. DOI: 10.5128/LV26.02.',
+    content: 'publications.articles.allkivi_2016',
     href: 'http://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/view/LV26.02'
   }
 ];
 
-export const grants = [
+export const media_coverage = [
   {
-    content: 'TF824 Automaathindamise võimalikkusest põhikooli ja gümnaasiumi lõpueksami kirjutamisülesande näitel (2024–2025, koostöös humanitaarteaduste instituudiga)',
-    href: 'https://www.etis.ee/Portal/Projects/Display/bbb6254b-5f9b-4978-a6fd-f5a42cfabaa5 '
+    content: 'publications.media.tlu_2026',
+    href: 'https://www.tlu.ee/dt/meediavarav/blogid/kais-allkivi-keeletehnoloogia-toetab-keeleopet-ja-igapaevast-keelekasutust'
   },
   {
-    content: 'TKA24162A (hange 276704) Eesti keele kui teise keele automaatkorrektor õppijale ja õpetajale (2024–2025, koostöös Tartu Ülikooliga)',
+    content: 'publications.media.videoops_2026',
+    href: 'https://www.youtube.com/watch?v=p9BsU40eWS8'
+  },
+  {
+    content: 'publications.media.err_2026',
+    hrefKey: 'publications.media.err_2026_url'
+  },
+  {
+    content: 'publications.media.opleht_2026',
+    href: 'https://www.opleht.ee/2026/02/eksamikirjandeid-on-voimalik-hinnata-tehisaru-toel/'
+  },
+  {
+    content: 'publications.media.tlu_2025',
+    hrefKey: 'publications.media.tlu_2025_url'
+  },
+  {
+    content: 'publications.media.tlu_2024',
+    href: 'https://www.tlu.ee/uudised/tlu-tudengid-palvisid-riiklikul-uliopilaste-teadustoode-konkursil-tunnustusi '
+  },
+  {
+    content: 'publications.media.opleht_2024',
+    href: 'https://www.opleht.ee/2024/12/tehisintellekt-tuleb-appi-eksameid-hindama/'
+  },
+  {
+    content: 'publications.media.emakeeleselts_2024',
+    href: 'https://www.emakeeleselts.ee/wp-content/uploads/2024/05/Moodunud-aasta-keeleauhindade-ulevaade.pdf'
+  },
+  {
+    content: 'publications.media.postimees_2024',
+    href: 'https://haridus.postimees.ee/7978826/ekspert-eetris-pille-eslon-kas-uus-keeleoppe-mudel-lahendab-eesti-keele-omandamise-probleemi'
+  },
+  {
+    content: 'publications.media.tlu_2024_2',
+    href: 'https://www.tlu.ee/dt/uudised/eesti-oppijakeele-ressurss-analuusivahendid-ja-opikeskkond-elle '
+  },
+  {
+    content: 'publications.media.opleht_2023',
+    href: 'https://www.opleht.ee/2023/06/uued-tuuled-eesti-keele-oppimisel/'
+  },
+  {
+    content: 'publications.media.postimees_2022',
+    href: 'https://haridus.postimees.ee/7665125/ekspert-eetris-kais-allkivi-metsoja-kas-tulevikus-raagib-voorkeelt-meie-eest-masin'
+  },
+  {
+    content: 'publications.media.uurimistood_2022',
+    href: ''
+  },
+  {
+    content: 'publications.media.tolkijate_paev_2021',
+    href: 'https://www.youtube.com/watch?v=NEkGz2Gr2ZM'
+  },
+  {
+    content: 'publications.media.aripaev_2021',
+    href: 'https://www.aripaev.ee/raadio/episood/keeletehnoloogia-tulevik-ja-robotiabi-eesti-ettevotetele'
+  },
+  {
+    content: 'publications.media.novaator_2021',
+    href: 'https://novaator.err.ee/1608251658/eestlased-voivad-konetehnoloogia-arenedes-anduda-inglise-keelele'
+  },
+  {
+    content: 'publications.media.opleht_2021',
+    href: 'https://www.opleht.ee/2021/05/raport-keeletehnoloogia-tulevikust-kehal-kantavad-nutiseadmed-vahendavad-markamatult-meie-vestlusi-ja-arvutist-saab-tavaline-jutukaaslane/'
+  },
+  {
+    content: 'publications.media.tlu_2021',
+    href: 'https://www.tlu.ee/dt/meediavarav/blogid/saame-tuttavaks-digitehnoloogiate-instituudi-doktorant-kais-allkivi-metsoja'
+  },
+  {
+    content: 'publications.media.novaator_2021_2',
+    href: 'https://novaator.err.ee/1608087832/eesti-keele-oppija-saab-lasta-arvutil-oma-keeleoskust-hinnata'
+  },
+  {
+    content: 'publications.media.vikerraadio_2019',
+    href: 'https://vikerraadio.err.ee/1009338'
+  },
+  {
+    content: 'publications.media.ustus_agur_2019',
+    href: ''
+  },
+  {
+    content: 'publications.media.muenchen_2019',
+    href: 'https://www.netz13.gwi.uni-muenchen.de/artikel/wer-oder-was-zaehlt-podcast/'
+  }
+]
+
+export const grants = [
+  {
+    content: 'grants.tuf26007',
+    href: 'https://www.etis.ee/Portal/Projects/Display/8b369bc1-c96c-42df-8a75-35fe0e193183'
+  },
+  {
+    content: 'grants.ektb114',
+    href: 'https://www.etis.ee/Portal/Projects/Display/1a1fa5cd-c162-4188-9775-7319413faaf6'
+  },
+  {
+    content: 'grants.moa25222',
+    href: 'https://www.etis.ee/Portal/Projects/Display/324f0bc5-bc7d-483b-b6ce-9af1e9c060b0'
+  },
+  {
+    content: 'grants.tf824',
+    href: 'https://www.etis.ee/Portal/Projects/Display/bbb6254b-5f9b-4978-a6fd-f5a42cfabaa5'
+  },
+  {
+    content: 'grants.tka24162a',
     href: 'https://www.etis.ee/Portal/Projects/Display/65e3ff07-8ed2-468f-aa5a-11f70899b02a'
   },
   {
-    content: 'TF/1023 ELLE keeleõppekeskkonna tekstianalüüsi vahendite täiustamine (2023–2024)',
+    content: 'grants.tf_1023',
     href: 'https://www.etis.ee/Portal/Projects/Display/6f1a2704-5257-4bab-84ec-9ffa396dc18c'
   },
   {
-    content: 'EKTB25 Eestikeelse teksti automaatkorrektuur (2021−2023, koostöös Tartu Ülikooliga)',
+    content: 'grants.ektb25',
     href: 'https://www.etis.ee/Portal/Projects/Display/c6e04122-cbb1-484d-89c4-2971af87f5fd'
   },
   {
-    content: 'TF2621 ELLE: eesti keele õpet toetav keeletehnoloogiline ressurss (2021−2023)',
+    content: 'grants.tf2621',
     href: 'https://www.etis.ee/Portal/Projects/Display/c426c335-6e69-4caa-a8f5-9f3f748c64e5'
   },
   {
-    content: 'TF2019 Tallinna Ülikooli eesti vahekeele korpuse uue platvormi prototüübi arendamine õppijakorpuseks (2019−2021)',
+    content: 'grants.tf2019',
     href: 'https://www.etis.ee/Portal/Projects/Display/0d33326d-95b1-4c8d-bc4c-a3903c93a566'
   },
   {
-    content: 'EKKM15-419 Eesti õppijakeele tervikkäsitlus (2015−2018)',
+    content: 'grants.ekkm15_419',
     href: 'https://www.etis.ee/Portal/Projects/Display/8ea80037-7f47-4786-b3cc-3d9754f2229e'
   },
   {
-    content: 'ETF8222 Ülekantud tähenduses fraasid eesti keele korpustes (2010–2013)',
+    content: 'grants.etf8222',
     href: 'https://www.etis.ee/Portal/Projects/Display/1b1c5ee8-e43b-4460-985a-8e2a01432256'
   },
   {
-    content: 'ETF8240 Keeltevaheline mõju ja teise keele omandamine (korpuspõhine uurimus) (2010–2013)',
+    content: 'grants.etf8240',
     href: 'https://www.etis.ee/Portal/Projects/Display/e56d4fb4-b737-4456-b45b-b168687a65d8'
   },
   {
-    content: 'EKKM09-98 REKKi käsikirjaliste materjalide digiteerimine, Eesti vahekeele korpuse alamkorpuste loomine ja korpuse kasutusvõimaluste populariseerimine (2009–2013)',
+    content: 'grants.ekkm09_98',
     href: 'https://www.etis.ee/Portal/Projects/Display/4a13daab-69f2-498d-940f-c9c491189020'
   },
   {
-    content: 'EKKTT08-26 VAKO - Eesti vahekeele korpuse keeletarkvara ja keeletehnoloogilise ressursi arendamine (2008–2010)',
+    content: 'grants.ekktt08_26',
     href: 'https://www.etis.ee/Portal/Projects/Display/ad3383f6-287c-44de-985f-53a07177b7c4'
   },
   {
-    content: 'EKRM05-51 Koodivahetuse, vahe- ning lastekeele korpuste töötlemine ja haldamine (2005–2008)',
+    content: 'grants.ekrm05_51',
     href: 'https://www.etis.ee/Portal/Projects/Display/8abc7581-3828-4b6d-b303-6d59e4653b47'
   },
   {
-    content: 'ETF6151 Koodivahetuse, eesti vahekeele ning lastekeele andmekorpuse koostamine ja üldkirjeldus (2005–2008)',
+    content: 'grants.etf6151',
     href: 'https://www.etis.ee/Portal/Projects/Display/3b98bbc6-707d-4724-9695-8f3b34fe9ae0'
   },
   {
-    content: 'SF0132493s03 Eesti keelekeskkonna arengu analüüs, modelleerimine ja juhtimine (2003–2007)',
+    content: 'grants.sf0132493s03',
     href: 'https://www.etis.ee/Portal/Projects/Display/b0b019e4-0a1d-405e-a292-458ac482091b'
   }
 ];
