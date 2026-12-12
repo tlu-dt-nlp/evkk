@@ -35,7 +35,7 @@ import NotFound from './elle/components/error/NotFound';
 import { AppShell } from './elle/app/AppShell';
 import Correction from './elle/tools/correction/Correction';
 import { EditorProvider } from './elle/tools/correction/providers/EditorProvider';
-import CorrectionNotAvailableAlert from './elle/tools/correction/components/CorrectionNotAvailableAlert';
+import CorrectionTest from './elle/tools/correction/CorrectionTest';
 import ExerciseGeneratorForm from './elle/learn/exercise-generator/ExerciseGeneratorForm';
 
 export const routes = [
@@ -103,7 +103,7 @@ export const routes = [
           },
           {
             path: RouteConstants.CORRECTOR_TEST,
-            element: <CorrectionNotAvailableAlert />,
+            element: <CorrectionTest />,
             handle: {
               crumb: () => ({
                 to: RouteConstants.CORRECTOR_TEST,

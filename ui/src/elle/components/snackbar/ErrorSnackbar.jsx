@@ -51,6 +51,10 @@ export default function ErrorSnackbar() {
 export const ErrorSnackbarEventType = {
   FORBIDDEN: 'error_forbidden',
   GENERIC_ERROR: 'error_generic_server_error',
+  GRAMMAR_INVALID_TEXT: 'error_grammar_invalid_text',
+  GRAMMAR_MODEL_UNAVAILABLE: 'error_grammar_model_unavailable',
+  GRAMMAR_SENTENCE_TOO_LONG: 'error_grammar_sentence_too_long',
+  GRAMMAR_TEXT_TOO_LONG: 'error_grammar_text_too_long',
   ID_CODE_MISSING: 'error_id_code_missing',
   LOGIN_FAILED: 'error_login_failed',
   MANDATORY_FIELDS_NOT_FILLED: 'error_mandatory_fields_not_filled',
