@@ -24,13 +24,12 @@ const SINGLE_ERROR_TYPE_OVERRIDES = { spellingError: 'spellingErrorTest' };
 const SPACE = /\s/;
 const HORIZONTAL_SPACE = /[^\S\n\r]/;
 const LINE_BREAK = /[\n\r]/;
-const WORD_CHAR = /[\p{L}\p{N}]/u;
 const CLOSING_PUNCTUATION = /^[,.;:!?…)\]»”]/;
-const OPENING_PUNCTUATION = /[(\[«„“]$/;
+const OPENING_PUNCTUATION = /[([«„“]$/;
 
 const isSpace = char => char !== undefined && SPACE.test(char);
 const isHorizontalSpace = char => char !== undefined && HORIZONTAL_SPACE.test(char);
-const escapeRegExp = value => value.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegExp = value => value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 const normalizeSpaces = value => value.replaceAll(/\s+/g, ' ').trim();
 
 const sameParts = (a, b) => a.length === b.length && a.every(part => b.includes(part));
@@ -54,7 +53,7 @@ const locateSentence = (text, sentence, from) => {
 
   const words = sentence.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return null;
-  const regex = new RegExp(words.map(escapeRegExp).join('\\s+'), 'g');
+  const regex = new RegExp(words.map(escapeRegExp).join(String.raw`\s+`), 'g');
   regex.lastIndex = from;
   const match = regex.exec(text);
   if (!match) return null;
@@ -125,9 +124,18 @@ const buildMark = (text, change, previousMark) => {
     return { start, end, corrected };
   }
 
-  if (start === end && inserted === '') return null;
+  // an inserted space (a missing space between two words or after punctuation) is added after the word before it:
+  // "tuli,kuid" → "tuli," → "tuli, "; it is not needed where the text already has a space
+  const isSpaceInsertion = start === end && inserted === '' && corrected !== '';
+  if (start === end && inserted === '' && !isSpaceInsertion) return null;
+  if (isSpaceInsertion && (start === 0 || isSpace(text[start - 1]) || nextChar === undefined || isSpace(nextChar))) {
+    return null;
+  }
 
-  const join = before => (inserted === '' ? joinDeletion(before, nextChar) : joinInsertion(before, inserted, nextChar));
+  const join = before => {
+    if (isSpaceInsertion) return before + ' ';
+    return inserted === '' ? joinDeletion(before, nextChar) : joinInsertion(before, inserted, nextChar);
+  };
 
   const wordStart = previousWordStart(text, start);
   if (previousMark && previousMark.end > (wordStart ?? start)) {
@@ -151,6 +159,13 @@ const buildMark = (text, change, previousMark) => {
   return { start, end: wordEnd, corrected: inserted + separator + after };
 };
 
+// UTF-16 index in the string for every code point index 0..(number of code points)
+const toCodeUnitIndexes = value => {
+  const indexes = [0];
+  for (const char of value) indexes.push(indexes.at(-1) + char.length);
+  return indexes;
+};
+
 const collectMarks = (text, corrections) => {
   const marks = [];
   let searchFrom = 0;
@@ -167,9 +182,13 @@ const collectMarks = (text, corrections) => {
     const changes = [...(sentence.changes ?? [])]
       .sort((a, b) => a.char_start_original - b.char_start_original || a.char_end_original - b.char_end_original);
 
+    // the API's character offsets count code points, JS strings UTF-16 code units: they differ after an emoji or
+    // another character outside the BMP, which takes two code units
+    const codeUnitIndexes = toCodeUnitIndexes(original);
+
     for (const change of changes) {
-      const sentenceStart = change.char_start_original;
-      const sentenceEnd = change.char_end_original;
+      const sentenceStart = codeUnitIndexes[change.char_start_original];
+      const sentenceEnd = codeUnitIndexes[change.char_end_original];
       if (!(sentenceStart >= 0 && sentenceStart <= sentenceEnd && sentenceEnd <= original.length)) continue;
 
       const start = map[sentenceStart];
