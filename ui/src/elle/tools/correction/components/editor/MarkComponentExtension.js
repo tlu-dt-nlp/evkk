@@ -51,6 +51,17 @@ const MarkComponentExtension = Mark.create({
         renderHTML: (attributes) => ({
           errorId: attributes.errorId
         })
+      },
+      // explanations are only given by the corrector test version (grammar API v2)
+      shortExplanation: {
+        default: null,
+        parseHTML: () => null,
+        renderHTML: () => ({})
+      },
+      longExplanation: {
+        default: null,
+        parseHTML: () => null,
+        renderHTML: () => ({})
       }
     };
   },

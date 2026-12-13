@@ -5,12 +5,23 @@ import { tabValueMap, ToggleButtonCategories } from '../constants/tabConfig';
 
 export const EditorContext = createContext();
 
-export function EditorProvider({ children }) {
+// getResult: optional function (text => result) replacing the default corrector request, e.g. for the test version
+// hoverSync: hovering an error in the editor highlights it in the error list and vice versa
+// errorTypeFilter: the error list has a dropdown for hiding error types, in the list and in the editor
+export function EditorProvider({
+  children,
+  getResult = null,
+  initialSubTab = ToggleButtonCategories[tabValueMap.CORRECTOR][0].value,
+  hoverSync = false,
+  errorTypeFilter = false
+}) {
+  const [hoveredErrorId, setHoveredErrorIdState] = useState(null);
+  const [hiddenErrorTypes, setHiddenErrorTypes] = useState([]);
   const [editorValues, setEditorValues] = useState({
     text: '',
     content: '',
     initialText: '',
-    selectedSubTab: ToggleButtonCategories[tabValueMap.CORRECTOR][0].value,
+    selectedSubTab: initialSubTab,
     errorResponse: {},
     editor: null
   });
@@ -34,7 +45,12 @@ export function EditorProvider({ children }) {
     // drop the result of any request still in flight
     latestRequestIdRef.current++;
     pendingTextRef.current = null;
+    setHoveredErrorIdState(null);
     setEditorValues(prev => ({ ...prev, errorResponse }));
+  };
+
+  const setHoveredErrorId = errorId => {
+    if (hoverSync) setHoveredErrorIdState(errorId);
   };
 
   const setContent = content => {
@@ -44,7 +60,9 @@ export function EditorProvider({ children }) {
   const analyzeText = async textToAnalyze => {
     const requestId = ++latestRequestIdRef.current;
     pendingTextRef.current = textToAnalyze;
-    const result = await getCorrectorResult({ tekst: textToAnalyze, model: GRAMMARCHECKER });
+    const result = getResult
+      ? await getResult(textToAnalyze)
+      : await getCorrectorResult({ tekst: textToAnalyze, model: GRAMMARCHECKER });
 
     // a newer request has been sent, this response is stale
     if (requestId !== latestRequestIdRef.current) return;
@@ -52,6 +70,8 @@ export function EditorProvider({ children }) {
 
     // failed request, useFetch has already shown the error snackbar
     if (!result) return;
+    // error ids are text offsets, a new result can reuse the id of an error that was hovered
+    setHoveredErrorIdState(null);
     setEditorValues(prev => ({ ...prev, initialText: textToAnalyze, errorResponse: result }));
   };
 
@@ -72,9 +92,15 @@ export function EditorProvider({ children }) {
       setErrorResponse,
       setContent,
       analyzeText,
-      reanalyzeIfStale
+      reanalyzeIfStale,
+      hoveredErrorId,
+      setHoveredErrorId,
+      errorTypeFilter,
+      // without the filter nothing is ever hidden
+      hiddenErrorTypes: errorTypeFilter ? hiddenErrorTypes : [],
+      setHiddenErrorTypes
     }),
-    [editorValues, getCorrectorResult]
+    [editorValues, getCorrectorResult, getResult, hoveredErrorId, hoverSync, errorTypeFilter, hiddenErrorTypes]
   );
   return (
     <EditorContext.Provider value={value}>

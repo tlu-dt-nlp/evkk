@@ -14,7 +14,9 @@ export const tabValueMap = {
   CORRECTOR: 'correctorTab',
   PROFICIENCY_LEVEL: 'proficiencyLevelTab',
   COMPLEXITY: 'complexityTab',
-  VOCABULARY: 'vocabularyTab'
+  VOCABULARY: 'vocabularyTab',
+  // the corrector test version (grammar API v2) has no tabs, only the grammar checker
+  CORRECTOR_TEST: 'correctorTestTab'
 };
 
 export const VocabularyToggleButtons = [
@@ -75,5 +77,6 @@ export const ToggleButtonCategories = {
   [tabValueMap.VOCABULARY]: VocabularyToggleButtons,
   [tabValueMap.COMPLEXITY]: ComplexityToggleButtons,
   [tabValueMap.CORRECTOR]: CorrectionAndTextLevelToggleButtons,
-  [tabValueMap.PROFICIENCY_LEVEL]: CorrectionAndTextLevelToggleButtons
+  [tabValueMap.PROFICIENCY_LEVEL]: CorrectionAndTextLevelToggleButtons,
+  [tabValueMap.CORRECTOR_TEST]: CorrectionAndTextLevelToggleButtons.filter(button => button.value === GRAMMARCHECKER)
 };

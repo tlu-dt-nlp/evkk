@@ -14,6 +14,7 @@ import { buildDocBody } from './docx/docxBody';
 
 const headerBuilders = {
   [tabValueMap.CORRECTOR]: (subTab, errorResponse, t) => buildCorrectorHeader(subTab, errorResponse, t),
+  [tabValueMap.CORRECTOR_TEST]: (subTab, errorResponse, t) => buildCorrectorHeader(subTab, errorResponse, t),
   [tabValueMap.PROFICIENCY_LEVEL]: (_, errorResponse, t) => buildTextLevelHeader(errorResponse, t),
   [tabValueMap.COMPLEXITY]: (_, errorResponse, t) => buildComplexityHeader(errorResponse, t),
   [tabValueMap.VOCABULARY]: (_, errorResponse, t) => buildVocabularyHeader(errorResponse, t)
