@@ -387,7 +387,7 @@ export const TRANSLATIONS_ET = {
   error_file_upload_failed: 'Failide üleslaadimine ebaõnnestus.',
   error_forbidden: 'Sul puudub õigus selle toimingu sooritamiseks.',
   error_generic_server_error: 'Toiming ebaõnnestus. Palun proovi hiljem uuesti.',
-  error_grammar_invalid_text: 'Teksti ei õnnestunud kontrollida. Palun kontrolli, et tekst ei oleks tühi, ja proovi uuesti.',
+  error_grammar_invalid_text: 'Teksti ei õnnestunud kontrollida. Palun kontrolli, et tekst ei oleks tühi ja proovi uuesti.',
   error_grammar_model_unavailable: 'Korrektor ei ole praegu kättesaadav. Palun proovi hiljem uuesti.',
   error_grammar_sentence_too_long: 'Tekstis on lause, mis on korrektori jaoks liiga pikk. Palun jaga see lühemateks lauseteks ja proovi uuesti.',
   error_grammar_text_too_long: 'Tekst on liiga pikk. Korrektoriga saab korraga kontrollida kuni 10 000 tähemärki.',
