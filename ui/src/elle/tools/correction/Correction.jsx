@@ -18,7 +18,6 @@ import TextLevelInfo from './components/info/TextLevelInfo';
 import ComplexityInfo from './components/info/ComplexityInfo';
 import VocabularyInfo from './components/info/VocabularyInfo';
 import ErrorAccordion from './components/errors/ErrorAccordion';
-import LanguageWarningModal from '../../components/modal/LanguageWarningModal';
 import { useAnalytics } from '../../context/AnalyticsContext';
 
 const infoContentMap = {
@@ -29,13 +28,7 @@ const infoContentMap = {
 };
 
 export default function Correction() {
-  const {
-    reanalyzeIfStale,
-    setSelectedSubTab,
-    languageWarning,
-    confirmLanguageWarning,
-    cancelLanguageCheck
-  } = useEditorContext();
+  const { reanalyzeIfStale, setSelectedSubTab } = useEditorContext();
   const { t } = useTranslation();
   const { trackEvent } = useAnalytics();
   const [value, setValue] = useState(tabValueMap.CORRECTOR);
@@ -110,12 +103,6 @@ export default function Correction() {
                 <div className="correction-input-group-inner">
                   <CorrectorInput tab={value} />
                   <CorrectorButton />
-                  <LanguageWarningModal
-                    warning={languageWarning}
-                    confirmLabel="analyse_button"
-                    onConfirm={confirmLanguageWarning}
-                    onCancel={cancelLanguageCheck}
-                  />
                 </div>
                 <div className="correction-input-group-inner">
                   {errorBoxTabPanels}
