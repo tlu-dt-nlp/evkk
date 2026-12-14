@@ -9,7 +9,14 @@ const getLanguageName = (languageCode, uiLanguage) => {
   }
 };
 
-export default function LanguageWarningModal({ warning, confirmLabel, onConfirm, onCancel }) {
+export default function LanguageWarningModal({
+  warning,
+  title = 'language_warning_title',
+  message = 'language_warning',
+  confirmLabel,
+  onConfirm,
+  onCancel
+}) {
   const { t, i18n } = useTranslation();
   if (!warning) return null;
 
@@ -17,8 +24,8 @@ export default function LanguageWarningModal({ warning, confirmLabel, onConfirm,
     <ConfirmationModal
       isOpen
       setIsOpen={onCancel}
-      title="language_warning_title"
-      message={t('language_warning', { language: getLanguageName(warning.language, i18n.language) })}
+      title={title}
+      message={t(message, { language: getLanguageName(warning.language, i18n.language) })}
       confirmLabel={confirmLabel}
       cancelLabel="common_cancel"
       onConfirm={onConfirm}
