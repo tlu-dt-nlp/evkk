@@ -129,7 +129,9 @@ export default function CorrectorInput({ tab }) {
               initialText: token.text,
               correctedText: token.corrected_text,
               errorType: token.correction_type,
-              errorId: token.error_id
+              errorId: token.error_id,
+              shortExplanation: token.short_explanation ?? null,
+              longExplanation: token.long_explanation ?? null
             }
           }]
         });

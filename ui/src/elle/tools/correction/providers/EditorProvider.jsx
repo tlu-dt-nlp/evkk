@@ -7,12 +7,23 @@ import { useLanguageCheck } from '../../../hooks/useLanguageCheck';
 
 export const EditorContext = createContext();
 
-export function EditorProvider({ children }) {
+// getResult: optional function (text => result) replacing the default corrector request, e.g. for the test version
+// hoverSync: hovering an error in the editor highlights it in the error list and vice versa
+// errorTypeFilter: the error list has a dropdown for hiding error types, in the list and in the editor
+export function EditorProvider({
+  children,
+  getResult = null,
+  initialSubTab = ToggleButtonCategories[tabValueMap.CORRECTOR][0].value,
+  hoverSync = false,
+  errorTypeFilter = false
+}) {
+  const [hoveredErrorId, setHoveredErrorIdState] = useState(null);
+  const [hiddenErrorTypes, setHiddenErrorTypes] = useState([]);
   const [editorValues, setEditorValues] = useState({
     text: '',
     content: '',
     initialText: '',
-    selectedSubTab: ToggleButtonCategories[tabValueMap.CORRECTOR][0].value,
+    selectedSubTab: initialSubTab,
     errorResponse: {},
     editor: null
   });
@@ -41,7 +52,12 @@ export function EditorProvider({ children }) {
     cancelLanguageCheck();
     pendingTextRef.current = null;
     setIsAnalyzing(false);
+    setHoveredErrorIdState(null);
     setEditorValues(prev => ({ ...prev, errorResponse }));
+  };
+
+  const setHoveredErrorId = errorId => {
+    if (hoverSync) setHoveredErrorIdState(errorId);
   };
 
   const setContent = content => {
@@ -65,12 +81,16 @@ export function EditorProvider({ children }) {
       }
 
       if (track) trackToolAnalyze('corrector');
-      const result = await getCorrectorResult({ tekst: textToAnalyze, model: GRAMMARCHECKER });
+      const result = getResult
+        ? await getResult(textToAnalyze)
+        : await getCorrectorResult({ tekst: textToAnalyze, model: GRAMMARCHECKER });
       if (isStale(requestId)) return;
 
       pendingTextRef.current = null;
       // on a failed request result is empty and useFetch has already shown the error snackbar
       if (result) {
+        // error ids are text offsets, a new result can reuse the id of an error that was hovered
+        setHoveredErrorIdState(null);
         setEditorValues(prev => ({ ...prev, initialText: textToAnalyze, errorResponse: result }));
       }
     } finally {
@@ -106,9 +126,16 @@ export function EditorProvider({ children }) {
       isAnalyzing,
       languageWarning,
       confirmLanguageWarning,
-      cancelLanguageCheck
+      cancelLanguageCheck,
+      hoveredErrorId,
+      setHoveredErrorId,
+      errorTypeFilter,
+      // without the filter nothing is ever hidden
+      hiddenErrorTypes: errorTypeFilter ? hiddenErrorTypes : [],
+      setHiddenErrorTypes
     }),
-    [editorValues, getCorrectorResult, checkLanguage, cancelLanguageCheck, trackToolAnalyze, isAnalyzing, languageWarning]
+    [editorValues, getCorrectorResult, getResult, checkLanguage, cancelLanguageCheck, trackToolAnalyze, isAnalyzing,
+      languageWarning, hoveredErrorId, hoverSync, errorTypeFilter, hiddenErrorTypes]
   );
   return (
     <EditorContext.Provider value={value}>
