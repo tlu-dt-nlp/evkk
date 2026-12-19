@@ -6,21 +6,41 @@ import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { changeOwnTexts, queryStore } from '../../../store/QueryStore';
 import { useAnalytics } from '../../../context/AnalyticsContext';
+import { useLanguageCheck } from '../../../hooks/useLanguageCheck';
+import LanguageWarningModal from '../LanguageWarningModal';
 
 export default function OwnTextsModal({ isOpen, setIsOpen }) {
 
   const { t } = useTranslation();
   const [textInput, setTextInput] = useState('');
   const { trackEvent } = useAnalytics();
+  const { checkLanguage, cancelLanguageCheck, languageWarning, isCheckingLanguage } = useLanguageCheck();
 
   useEffect(() => {
-    setTextInput(queryStore.getState().ownTexts);
+    // ownTexts is null in the initial store state
+    setTextInput(queryStore.getState().ownTexts ?? '');
   }, []);
 
-  const handleSubmit = () => {
+  // when the modal is closed during the check, the text must not be saved
+  useEffect(() => {
+    if (!isOpen) cancelLanguageCheck();
+  }, [isOpen, cancelLanguageCheck]);
+
+  const saveText = text => {
     trackEvent('Own text', 'save', 'own-text-modal');
-    queryStore.dispatch(changeOwnTexts(textInput));
+    queryStore.dispatch(changeOwnTexts(text));
     setIsOpen(false);
+  };
+
+  const handleSubmit = async () => {
+    if (await checkLanguage(textInput)) saveText(textInput);
+  };
+
+  const confirmLanguageWarning = () => {
+    if (!languageWarning) return;
+    const { text } = languageWarning;
+    cancelLanguageCheck();
+    saveText(text);
   };
 
   return (
@@ -37,18 +57,25 @@ export default function OwnTextsModal({ isOpen, setIsOpen }) {
         onChange={e => setTextInput(e.target.value)}
         slotProps={{
           input: {
-            endAdornment: <TextUpload sendTextFromFile={setTextInput} />
+            readOnly: isCheckingLanguage,
+            endAdornment: !isCheckingLanguage && <TextUpload sendTextFromFile={setTextInput} />
           }
         }}
       />
       <Button
         variant="contained"
         sx={DefaultButtonStyle}
-        disabled={textInput === ''}
+        disabled={!textInput?.trim() || isCheckingLanguage}
         onClick={handleSubmit}
       >
         {t('textupload_primary_modal_save')}
       </Button>
+      <LanguageWarningModal
+        warning={languageWarning}
+        confirmLabel="textupload_primary_modal_save"
+        onConfirm={confirmLanguageWarning}
+        onCancel={cancelLanguageCheck}
+      />
     </ModalBase>
   );
 }
