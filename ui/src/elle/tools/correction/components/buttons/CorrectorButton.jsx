@@ -4,7 +4,8 @@ import { DefaultButtonStyle } from '../../../../const/StyleConstants';
 import { useEditorContext } from '../../providers/EditorProvider';
 import { useAnalytics } from '../../../../context/AnalyticsContext';
 
-export default function CorrectorButton() {
+// analyticsLabel: the tool name in the analytics event, the test version has its own so the two can be told apart
+export default function CorrectorButton({ analyticsLabel = 'corrector' }) {
   const { trackToolAnalyze } = useAnalytics();
   const { t } = useTranslation();
   const { text, analyzeText } = useEditorContext((state) => ({
@@ -13,7 +14,7 @@ export default function CorrectorButton() {
 
   const handleClick = async () => {
     await analyzeText(text);
-    trackToolAnalyze('corrector');
+    trackToolAnalyze(analyticsLabel);
   };
 
   return (

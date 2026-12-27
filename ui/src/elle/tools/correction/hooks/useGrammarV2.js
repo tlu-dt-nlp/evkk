@@ -9,6 +9,13 @@ const GRAMMAR_V2_MAX_TEXT_LENGTH = 10000;
 // without a timeout a hanging API would keep the full-page loader open until the browser gives up
 const GRAMMAR_V2_TIMEOUT_MS = 60000;
 
+// How the API corrects the text: each sentence on its own, or consecutive sentences together in segments of up to
+// about 1000 tokens (the model then sees the context of each sentence). The response has the same format for both
+export const CorrectionUnit = {
+  SENTENCE: 'sentence',
+  SEGMENT: 'segment'
+};
+
 const statusErrors = {
   413: ErrorSnackbarEventType.GRAMMAR_SENTENCE_TOO_LONG,
   422: ErrorSnackbarEventType.GRAMMAR_INVALID_TEXT,
@@ -21,7 +28,7 @@ const statusErrors = {
 // the user's ELLE access token to the external API.
 // Returns the corrector result ({ grammatika, grammatikaVead }), or null after showing an error snackbar.
 export const useGrammarV2 = () => {
-  const getGrammarV2Result = useCallback(async text => {
+  const getGrammarV2Result = useCallback(async (text, correctionUnit = CorrectionUnit.SENTENCE) => {
     if (text.length > GRAMMAR_V2_MAX_TEXT_LENGTH) {
       errorEmitter.emit(ErrorSnackbarEventType.GRAMMAR_TEXT_TOO_LONG);
       return null;
@@ -37,7 +44,7 @@ export const useGrammarV2 = () => {
         response = await fetch(GRAMMAR_V2_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: apiText, language: 'et', correction_unit: 'sentence' }),
+          body: JSON.stringify({ text: apiText, language: 'et', correction_unit: correctionUnit }),
           signal: AbortSignal.timeout(GRAMMAR_V2_TIMEOUT_MS)
         });
       } catch {

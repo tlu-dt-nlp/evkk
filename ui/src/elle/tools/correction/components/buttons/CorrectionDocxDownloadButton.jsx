@@ -4,8 +4,8 @@ import { Box, Button, Checkbox, Divider, FormControlLabel, Popover, Tooltip, Typ
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEditorContext } from '../../providers/EditorProvider';
-import { ToggleButtonCategories } from '../../constants/tabConfig';
-import { downloadAsDocx } from '../../utils/exportToDocx';
+import { tabValueMap, ToggleButtonCategories } from '../../constants/tabConfig';
+import { DocumentState, documentStateLabels, downloadAsDocx } from '../../utils/exportToDocx';
 import { DefaultButtonStyle5px } from '../../../../const/StyleConstants';
 import { useAnalytics } from '../../../../context/AnalyticsContext';
 
@@ -21,19 +21,27 @@ export default function CorrectionDocxDownloadButton({ tab }) {
 
   const hasResults = errorResponse && Object.keys(errorResponse).length > 0;
 
-  const availableSubTabs = (ToggleButtonCategories[tab] ?? []);
+  // the test version has only one view, so instead of the views it offers the text as analysed and as it is now
+  const isTestVersion = tab === tabValueMap.CORRECTOR_TEST;
+  const options = isTestVersion
+    ? Object.values(DocumentState).map(state => ({ value: state, text: documentStateLabels[state] }))
+    : (ToggleButtonCategories[tab] ?? []);
+  const getDefaultSelection = () => {
+    if (isTestVersion) return [DocumentState.CURRENT];
+    return selectedSubTab ? [selectedSubTab] : [];
+  };
 
   const [anchorEl, setAnchorEl] = useState(null);
-  const [selected, setSelected] = useState([]);
+  const [selected, setSelected] = useState(getDefaultSelection);
   const [includeHeader, setIncludeHeader] = useState(true);
 
   useEffect(() => {
-    if (selectedSubTab) setSelected([selectedSubTab]);
+    if (selectedSubTab && !isTestVersion) setSelected([selectedSubTab]);
   }, [selectedSubTab]);
 
   const handleOpen = (e) => {
     if (!hasResults) return;
-    setSelected(selectedSubTab ? [selectedSubTab] : []);
+    setSelected(getDefaultSelection());
     setIncludeHeader(true);
     setAnchorEl(e.currentTarget);
   };
@@ -47,10 +55,17 @@ export default function CorrectionDocxDownloadButton({ tab }) {
   };
 
   const handleDownload = () => {
-    selected.forEach((subTab) => {
-      downloadAsDocx(editor, tab, subTab, errorResponse, t, includeHeader);
-    });
-    trackEvent('Download', 'export', `correction-docx-[${selected.join(',')}]-summary:${includeHeader}`);
+    if (isTestVersion) {
+      selected.forEach((state) => {
+        downloadAsDocx(editor, tab, selectedSubTab, errorResponse, t, includeHeader, state);
+      });
+      trackEvent('Download', 'export', `correction-test-docx-[${selected.join(',')}]-summary:${includeHeader}`);
+    } else {
+      selected.forEach((subTab) => {
+        downloadAsDocx(editor, tab, subTab, errorResponse, t, includeHeader);
+      });
+      trackEvent('Download', 'export', `correction-docx-[${selected.join(',')}]-summary:${includeHeader}`);
+    }
     handleClose();
   };
 
@@ -74,10 +89,10 @@ export default function CorrectionDocxDownloadButton({ tab }) {
       >
         <Box className="download-popover-box">
           <Typography variant="subtitle2" className="download-popover-title">
-            {t('corrector_download_select_views')}
+            {t(isTestVersion ? 'corrector_download_select_state' : 'corrector_download_select_views')}
           </Typography>
           <Box className="download-checkbox-list">
-            {availableSubTabs.map((btn) => (
+            {options.map((btn) => (
               <FormControlLabel
                 key={btn.value}
                 control={

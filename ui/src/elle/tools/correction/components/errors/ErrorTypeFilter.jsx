@@ -9,6 +9,9 @@ import { useEditorContext } from '../../providers/EditorProvider';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
+// 6 items and half of the next one: the cut item shows that the list scrolls, also where the scrollbar is hidden
+// until scrolling (Safari)
+const VISIBLE_ITEMS = 6.5;
 const MenuProps = {
   className: 'error-type-filter-menu',
   // the default 'selectedMenu' focuses the last selected item, which scrolls the menu to the end when all are selected
@@ -16,8 +19,10 @@ const MenuProps = {
   slotProps: {
     paper: {
       style: {
-        maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-        width: 250
+        maxHeight: ITEM_HEIGHT * VISIBLE_ITEMS + ITEM_PADDING_TOP,
+        // as wide as the longest error type, so long ones (e.g. missing punctuation) are not cut
+        minWidth: 250,
+        width: 'max-content'
       }
     }
   }
@@ -85,14 +90,16 @@ export default function ErrorTypeFilter({ types }) {
           const SelectionIcon = isSelected ? CheckBoxIcon : CheckBoxOutlineBlankIcon;
 
           return (
-            <MenuItem key={type} value={type}>
+            // a fixed height, so exactly half of the last visible item shows
+            <MenuItem key={type} value={type} sx={{ height: ITEM_HEIGHT, paddingY: 0 }}>
               <SelectionIcon
                 fontSize="small"
                 color={isSelected ? 'primary' : 'action'}
                 style={{ marginRight: 8, padding: 9, boxSizing: 'content-box' }}
               />
               <Box sx={{ ...CorrectorErrorCircle(errorTypes[type]?.color), marginRight: '0.75em', flexShrink: 0 }} />
-              <ListItemText primary={getTypeLabel(type)} />
+              {/* the item height is fixed, so a label that does not fit (only on a narrow screen) is cut, not wrapped */}
+              <ListItemText primary={getTypeLabel(type)} slotProps={{ primary: { noWrap: true } }} />
             </MenuItem>
           );
         })}

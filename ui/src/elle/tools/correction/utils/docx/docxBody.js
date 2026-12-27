@@ -5,11 +5,11 @@ import { errorTypes } from '../../constants/tabValues';
 import { GRAMMARCHECKER, SPELLCHECKER } from '../../constants/constants';
 import { correctorDocxColors } from '../../../../const/StyleConstants';
 
-const paragraphProps = { alignment: AlignmentType.BOTH, spacing: { line: 320, after: 80 } };
+const paragraphSpacing = { line: 320, after: 80 };
 
 const toRuns = (runs) => runs.length > 0 ? runs : [new TextRun({ text: '' })];
 
-const buildBodyFromTokens = (tokens) => {
+const buildBodyFromTokens = (tokens, paragraphProps) => {
   if (!tokens) return [];
   const paragraphRuns = [[]];
 
@@ -33,7 +33,7 @@ const buildBodyFromTokens = (tokens) => {
   return paragraphRuns.map((runs) => new Paragraph({ ...paragraphProps, children: toRuns(runs) }));
 };
 
-const buildBodyFromHtml = (htmlString) => {
+const buildBodyFromHtml = (htmlString, paragraphProps) => {
   const container = document.createElement('div');
 
   return htmlString.split('\n').map((line) => {
@@ -60,7 +60,7 @@ const buildBodyFromHtml = (htmlString) => {
   });
 };
 
-const buildBodyFromEditor = (editor) => {
+const buildBodyFromEditor = (editor, paragraphProps) => {
   const paragraphs = [];
   let currentRuns = [];
 
@@ -97,10 +97,14 @@ const buildBodyFromEditor = (editor) => {
   return paragraphs;
 };
 
-export const buildDocBody = (errorResponse, subTab, editor) => {
-  if (subTab === SPELLCHECKER) return buildBodyFromTokens(errorResponse?.speller);
-  if (subTab === GRAMMARCHECKER) return buildBodyFromTokens(errorResponse?.grammatika);
+// alignment: AlignmentType of the text paragraphs
+// fromEditor: the text as it is now in the editor (with the accepted and rejected corrections), not as it was analysed
+export const buildDocBody = (errorResponse, subTab, editor, { alignment = AlignmentType.BOTH, fromEditor = false } = {}) => {
+  const paragraphProps = { alignment, spacing: paragraphSpacing };
+  if (fromEditor) return buildBodyFromEditor(editor, paragraphProps);
+  if (subTab === SPELLCHECKER) return buildBodyFromTokens(errorResponse?.speller, paragraphProps);
+  if (subTab === GRAMMARCHECKER) return buildBodyFromTokens(errorResponse?.grammatika, paragraphProps);
   const html = errorResponse?.margitudLaused?.[subTab];
-  if (html) return buildBodyFromHtml(html);
-  return buildBodyFromEditor(editor);
+  if (html) return buildBodyFromHtml(html, paragraphProps);
+  return buildBodyFromEditor(editor, paragraphProps);
 };

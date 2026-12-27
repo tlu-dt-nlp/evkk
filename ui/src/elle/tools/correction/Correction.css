@@ -16,10 +16,6 @@
   padding-bottom: .5rem;
 }
 
-.correction-button-group-info-only {
-  justify-content: flex-end;
-}
-
 .correction-input-group {
   display: flex;
   gap: 2rem;
