@@ -8,6 +8,8 @@ import DonatedTextDetailsForm from '../components/form/DonatedTextDetailsForm';
 import ModalBase from '../components/modal/ModalBase';
 import { DefaultButtonStyle, SecondaryButtonStyle } from '../const/StyleConstants';
 import AddTextFetch from '../hooks/service/util/AddTextFetch';
+import { useLanguageCheck } from '../hooks/useLanguageCheck';
+import LanguageWarningModal from '../components/modal/LanguageWarningModal';
 
 class Adding extends Component {
 
@@ -69,12 +71,21 @@ class Adding extends Component {
     }
   }
 
-  handleSubmit(event) {
+  async handleSubmit(event) {
     event.preventDefault();
+    if (await this.props.languageCheck.checkLanguage(this.state.sisu)) this.submitText();
+  }
+
+  submitText() {
     this.previous = { ...this.state };
     this.setState(({ request: this.state }));
     this.setState({ isSubmitting: true });
   }
+
+  confirmLanguageWarning = () => {
+    this.props.languageCheck.cancelLanguageCheck();
+    this.submitText();
+  };
 
   taastaVormiSisu() {
     this.setState(this.previous, () => this.setState({
@@ -95,6 +106,7 @@ class Adding extends Component {
 
   render() {
     const { t } = this.props;
+    const { languageWarning, cancelLanguageCheck, isCheckingLanguage } = this.props.languageCheck;
     return (
       <Box className="global-page-content-container">
         <div className="global-page-content-container-inner adding-container-inner">
@@ -143,7 +155,9 @@ class Adding extends Component {
                   onChange={this.handleChange}
                   slotProps={{
                     input: {
-                      endAdornment: <TextUpload sendTextFromFile={this.sendTextFromFile} />
+                      // the text must not change between the language check and submitting it
+                      readOnly: isCheckingLanguage,
+                      endAdornment: !isCheckingLanguage && <TextUpload sendTextFromFile={this.sendTextFromFile} />
                     }
                   }}
                 />
@@ -182,6 +196,7 @@ class Adding extends Component {
                 type="submit"
                 variant="contained"
                 sx={DefaultButtonStyle}
+                disabled={isCheckingLanguage || this.state.isSubmitting}
               >
                 {t('publish_your_text_submit_button')}
               </Button>
@@ -227,6 +242,14 @@ class Adding extends Component {
             <br /><br />
             {t('publish_your_text_terms_of_service_12')}
           </ModalBase>
+          <LanguageWarningModal
+            warning={languageWarning}
+            title="language_warning_donation_title"
+            message="language_warning_donation"
+            confirmLabel="publish_your_text_submit_button"
+            onConfirm={this.confirmLanguageWarning}
+            onCancel={cancelLanguageCheck}
+          />
           {this.state.isSubmitting && (
             <AddTextFetch
               request={JSON.stringify(this.state.request)}
@@ -241,4 +264,9 @@ class Adding extends Component {
   }
 }
 
-export default withTranslation()(Adding);
+// language check is passed as a prop
+function AddingWithLanguageCheck(props) {
+  return <Adding {...props} languageCheck={useLanguageCheck()} />;
+}
+
+export default withTranslation()(AddingWithLanguageCheck);

@@ -19,6 +19,7 @@ from text_abstraction_analyse import Utils
 from text_level_model.linguistic_analysis import linguistic_analysis, extract_features
 from text_level_model.train import train
 from vocabulary_marking_handlers import check_both_sentence_repetition
+from keeletuvastus import tuvasta_keel
 
 train()
 utils = Utils()
@@ -329,6 +330,11 @@ def sonadjaposinfo():
             if word.upos not in sona_upos_piirang:
                 result.append({"word": word.text, "start_char": word.start_char, "end_char": word.end_char})
     return Response(json.dumps(result), mimetype=mimetype)
+
+
+@app.route('/keeletuvastus', methods=post)
+def keeletuvastus():
+    return Response(json.dumps(tuvasta_keel(request.json["tekst"])), mimetype="application/json")
 
 
 @app.route('/keeletase', methods=post)
