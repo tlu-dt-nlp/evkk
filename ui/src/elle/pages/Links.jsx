@@ -15,11 +15,7 @@ export default function Links() {
       <ResponsiveDrawer lists={LinksDrawerList}>
         <Box className="text-justify">
           <Typography id={HashFragmentRouteConstants.LINKS_INTRODUCTION}>
-            ELLE eesmärk on eesti keele õpet igati toetada, mistõttu oleme
-            lingikogusse koondanud hulgaliselt erinevaid keskkondi, millest võib kasu olla nii eesti keele
-            õppijatele,
-            õpetajatele kui ka keeleteadlastele. Kui ELLEst jääb väheks, siis ehk leiad sobiliku lehe siit! Kui ei,
-            siis anna meile teada!
+            {t('links_introtext')}
           </Typography>
         </Box>
 
@@ -34,31 +30,31 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://sonaveeb.ee/'}
-          name={'Sõnaveeb'}
-          text={'Keskkond koondab mitmeid sõnaraamatuid ja andmebaase, et anda võimalikult detailne ülevaade otsitud sõnast või väljendist. Sõnaveebist saad abi, kui tahad näiteks näha sõna kasutuskontekstis, leida tema tähendused, muutevormid, päritoluinfo, sünonüümid või uurida, milliste sõnadega ta tavaliselt koos esineb.'}
+          name={t('links.names.sonaveeb')}
+          text={t('links.descriptions.sonaveeb')}
           image={IMAGES.sonaveeb}
-          tags={['koondsõnastik', 'terminisõnastik']} />
+          tags={[t('common.tags.concisedictionary'), t('common.tags.termdictionary')]} />
 
         <SingleLink
           siteLink={'https://sonaveeb.ee/lite'}
-          name={'Keeleõppija Sõnaveeb'}
-          text={'Keeleõppijatele suunatud lihtsustatud sõnastik koos piltidega.'}
+          name={t('links.names.keeleoppijasonaveeb')}
+          text={t('links.descriptions.keeleoppijasonaveeb')}
           image={IMAGES.keeleoppija_sonaveeb}
-          tags={['keeleõppesõnastik']} />
+          tags={[t('common.tags.languagelearningdictionary')]} />
 
         <SingleLink
           siteLink={'https://portaal.eki.ee/sonaraamatud.html'}
-          name={'EKI sõnaraamatud'}
-          text={'Eesti keele instituut (EKI) on loonud suurema osa Eestis kasutatavatest sõnastikest ja lingid eraldi sõnastikele on leitavad nende koduleheküljelt. Siit leiad nii eesti keele sõnastikke, terminisõnastikke kui ka murdesõnaraamatuid ja sugulaskeelte sõnastikke.'}
+          name={t('links.names.ekisonaraamatud')}
+          text={t('links.descriptions.ekisonaraamatud')}
           image={IMAGES.eki}
-          tags={['sõnaraamatud', 'terminisõnastik', 'murdesõnastik', 'sugulaskeeled']} />
+          tags={[t('common.tags.dictionaries'), t('common.tags.termdictionary'), t('common.tags.dialectdictionary'), t('common.tags.cognatelanguages')]} />
 
         <SingleLink
           siteLink={'https://glosbe.com/'}
-          name={'Glosbe'}
-          text={'Mitmekeelne veebisõnastik, mis sisaldab tõlkeid, sõnatähendusi, võrreldavaid lauseid kahes keeles ja hulgaliselt näitelauseid. Sõnastikku on kasutajatel võimalik ise täiendada, et ükski tähendusnüanss ei jääks kahe silma vahele.'}
+          name={t('links.names.glosbe')}
+          text={t('links.descriptions.glosbe')}
           image={IMAGES.glosbe}
-          tags={['tõlkesõnastik']} />
+          tags={[t('common.tags.translationdictionary')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_TRANSLATION_TOOLS} />
@@ -69,31 +65,38 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://tolkevarav.eki.ee/'}
-          name={'Tõlkevärav'}
-          text={'Tegu on EKI ning Haridus- ja Teadusministeeriumi koostöös loodud tõlkerakendusega, mis suudab tuvastada ametlikke tekste (nt õigustekste) ja tõlkida neid eesti, vene, inglise või saksa keelte vahel.'}
+          name={t('links.names.tolkevarav')}
+          text={t('links.descriptions.tolkevarav')}
           image={IMAGES.eki}
-          tags={['tõlkerakendus', 'tasuta']} />
+          tags={[t('common.tags.translationapp'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://masintolge.ut.ee/'}
-          name={'Neurotõlge'}
-          text={'Tegu on Tartu Ülikooli juures loodud mitmekeelse masintõlkerakendusega, mis tuvastab ise tõlgitava teksti keele või keeled. Tõlkida saab ka eesti keelest eesti keelde, et saada kätte parandatud kirjutis. Rakenduse eelis on ka võimalus kõrvutada saadud tõlget Tilde ja Google Translate’i tõlgetega.'}
+          name={t('links.names.neurotolge')}
+          text={t('links.descriptions.neurotolge')}
           image={IMAGES.neurotolge}
-          tags={['tõlkerakendus', 'tekstikorrektor', 'tasuta']} />
+          tags={[t('common.tags.translationapp'), t('common.tags.textcorrector'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://translate.tilde.com/#/'}
-          name={'Tilde'}
-          text={'Tegu on masintõlkerakendusega, mis suudab tõlkida tekste mitmest maailma keelest. Rakendus tõlgib ka üleslaetud tekste.'}
+          name={t('links.names.tilde')}
+          text={t('links.descriptions.tilde')}
           image={IMAGES.tilde}
-          tags={['tõlkerakendus', 'tasuta', 'tasuline']} />
+          tags={[t('common.tags.translationapp'), t('common.tags.free'), t('common.tags.paidcontent')]} />
 
         <SingleLink
           siteLink={'https://translate.google.com/?sl=et&tl=en&op=translate'}
-          name={'Google Translate'}
-          text={'Paljude maailma keelte peal töötav tõlkerakendus, millega on võimalik tõlkida ka terveid veebilehekülgi ja dokumente. Nutiseadmes kasutades võimaldab ka sünkroonset tõlget koostöös nutitelefoni kaameraga. Rakendus töötab paremini pikemate kirjutistega, sest suudab konteksti põhjal paremat tõlget pakkuda. Üksikuid sõnu tõlkides võib esimesel juhul vale variandi pakkuda, kuid esitab seevastu ka tõlkealternatiive.'}
+          name={t('links.names.googletranslate')}
+          text={t('links.descriptions.googletranslate')}
           image={IMAGES.google_translate}
-          tags={['tõlkerakendus', 'tasuta']} />
+          tags={[t('common.tags.translationapp'), t('common.tags.free')]} />
+
+        <SingleLink
+          siteLink={'https://www.deepl.com/en/translator'}
+          name={t('links.names.deepl')}
+          text={t('links.descriptions.deepl')}
+          image={IMAGES.deepl}
+          tags={[t('common.tags.translationapp'), t('common.tags.free'), t('common.tags.paidcontent')]} />
 
 
         <Box>
@@ -112,38 +115,38 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://www.err.ee/'}
-          name={'ERR uudised'}
-          text={'Eesti riiklik uudisteportaal, mille sisu vaatamise eest ei pea maksma. Lisaks uudistele saab sellelt lehelt ligi ka sama konsortsiumi alla kuuluvale tele- ja raadiosisule.'}
+          name={t('links.names.erruudised')}
+          text={t('links.descriptions.erruudised')}
           image={IMAGES.err_logo}
-          tags={['uudised', 'tasuta']} />
+          tags={[t('common.tags.news'), t('common.tags.free')]} />
 
         <SingleLink
-          siteLink={'https://sirp.ee/'}
-          name={'Sirp'}
-          text={'Tegu on kõikvõimalikke kultuuriteemasid käsitleva ajakirjaga, mida on veebist võimalik tasuta lugeda.'}
-          image={IMAGES.sirp}
-          tags={['uudised', 'tasuta']} />
+          siteLink={'https://www.kultuurileht.ee/'}
+          name={t('links.names.kultuurileht')}
+          text={t('links.descriptions.kultuurileht')}
+          image={IMAGES.kultuurileht}
+          tags={[t('common.tags.news'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://www.ohtuleht.ee/'}
-          name={'Õhtuleht'}
-          text={'Õhtulehe Kirjastuse uudisteportaal, kus on lisaks Õhtulehele lingitud ka mitmed teised kirjastuse väljaantavad ajakirjad. Uudiste eest on valdavalt vaja maksta, kuid mõned lühemad uudised on ka tasuta kättesaadavad.'}
+          name={t('links.names.ohtuleht')}
+          text={t('links.descriptions.ohtuleht')}
           image={IMAGES.ohtuleht}
-          tags={['uudised', 'tasuline']} />
+          tags={[t('common.tags.news'), t('common.tags.paidcontent')]} />
 
         <SingleLink
           siteLink={'https://www.postimees.ee/'}
-          name={'Postimees'}
-          text={'Valdavalt tasuline uudisteportaal. Lehel on võimalik kuulata ka Postimehe taskuhäälinguid.'}
+          name={t('links.names.postimees')}
+          text={t('links.descriptions.postimees')}
           image={IMAGES.postimees}
-          tags={['uudised', 'tasuline', 'taskuhääling']} />
+          tags={[t('common.tags.news'), t('common.tags.paidcontent'), t('common.tags.podcast')]} />
 
         <SingleLink
           siteLink={'https://www.delfi.ee/'}
-          name={'Delfi'}
-          text={'Üks Ekspress Meedia pakutavatest veebiuudiste portaalidest, kus on valdavalt tasuline sisu. Lehel on lingitud ka teised konsortiumile kuuluvad ajalehed. Siit on võimalik ligi saada ka Delfi taskuhäälingutele.'}
+          name={t('links.names.delfi')}
+          text={t('links.descriptions.delfi')}
           image={IMAGES.delfi}
-          tags={['uudised', 'tasuline', 'taskuhääling']} />
+          tags={[t('common.tags.news'), t('common.tags.paidcontent'), t('common.tags.podcast')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_LITERATURE} />
@@ -153,53 +156,39 @@ export default function Links() {
         </Box>
 
         <SingleLink
-          siteLink={'https://ellu.keskraamatukogu.ee/'}
-          name={'E-raamatukogu ELLU'}
-          text={'Tallinna Keskraamatukogu e-raamatukogu, kust on võimalik laenutada nii eesti-, vene- kui ka ingliskeelset kirjandust.'}
-          image={IMAGES.ellu}
-          tags={['e-raamatud', 'raamatud', 'tasuta']} />
-
-        <SingleLink
           siteLink={'https://www.digar.ee/arhiiv/et'}
-          name={'DIGAR digitaalarhiiv'}
-          text={'Eesti Rahvusraamatukogu digitaalarhiiv, mis sisaldab rohkelt raamatuid ja ajakirju erinevatest ajaperioodidest. Arhiivis sisalduvad raamatud ja ajakirjad ei ole alati avalikkusele kättesaadavad, kuid neid, mis on, võib tasuta lugeda kõikjal või ainult Eesti Rahvusraamatukogu sisevõrgus.'}
+          name={t('links.names.digar')}
+          text={t('links.descriptions.digar')}
           image={IMAGES.digar}
-          tags={['raamatud', 'ajakirjad', 'arhiiv', 'tasuta']} />
-
-        <SingleLink
-          siteLink={'https://www.poogen.ee/'}
-          name={'Poogen'}
-          text={'Kirjandusportaal, kus kasutajad saavad ise oma loomingut avaldada. Sealt võib leida nii eestikeelset proosat, luulet, näidendeid kui ka arvamusartikleid.'}
-          image={IMAGES.poogen}
-          tags={['kirjandus', 'tasuta']} />
+          tags={[t('common.tags.books'), t('common.tags.magazines'), t('common.tags.archive'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://www.digiraamat.ee/index/index/tab/free'}
-          name={'Digiraamat'}
-          text={'E-raamatupood, kus leidub nii tasuta kui ka tasulisi raamatuid ja ajakirju.'}
+          name={t('links.names.digiraamat')}
+          text={t('links.descriptions.digiraamat')}
           image={IMAGES.digiraamat}
-          tags={['e-raamatud', 'e-ajakirjad', 'raamatud', 'ajakirjad', 'tasuta', 'tasuline']} />
+          tags={[t('common.tags.ebooks'), t('common.tags.emagazines'), t('common.tags.books'), t('common.tags.magazines'), t('common.tags.free'), t('common.tags.paidcontent')]} />
 
         <SingleLink
           siteLink={'https://www.kriso.ee/cgi-bin/shop/freeebooks.html'}
-          name={'Krisostomuse tasuta e-raamatud'}
-          text={'Krisostomuse raamatukaupluse e-pood, kust on võimalik lisaks tasulistele raamatutele leida ka mitmeid tasuta raamatuid ja ajakirju.'}
+          name={t('links.names.krisostomus')}
+          text={t('links.descriptions.krisostomus')}
           image={IMAGES.krisostomus}
-          tags={['e-raamatud', 'e-ajakirjad', 'raamatud', 'ajakirjad', 'tasuta', 'tasuline']} />
+          tags={[t('common.tags.ebooks'), t('common.tags.emagazines'), t('common.tags.books'), t('common.tags.magazines'), t('common.tags.free'), t('common.tags.paidcontent')]} />
 
         <SingleLink
           siteLink={'https://galerii.kirmus.ee/grafo/grupp.php?id=3'}
-          name={'Grafo vanemate lasteraamatute arhiiv'}
-          text={'Eesti Kirjandusmuuseumi Arhiivraamatukogu on sellele lehele koondanud mitmeid vanemaid trükiseid, kuid eesti keele õppijatele ja eriti lastele võiksid huvi pakkuda lehelt leitavad lasteraamatud.'}
+          name={t('links.names.grafo')}
+          text={t('links.descriptions.grafo')}
           image={IMAGES.grafo}
-          tags={['raamatud', 'tasuta', 'arhiiv', 'lastele']} />
+          tags={[t('common.tags.books'), t('common.tags.free'), t('common.tags.archive'), t('common.tags.forkids')]} />
 
         <SingleLink
           siteLink={'https://kreutzwald.kirmus.ee/'}
-          name={'Kreutzwaldi sajand'}
-          text={'Eesti Kirjandusmuuseumi keskkond, kust võib leida 19. ja 20. sajandil ilmunud eestikeelset kirjandust.'}
+          name={t('links.names.kreutzwaldisaj')}
+          text={t('links.descriptions.kreutzwaldisaj')}
           image={IMAGES.kreuzwaldisajand}
-          tags={['raamatud', 'e-raamatud', 'tasuta', 'arhiiv']} />
+          tags={[t('common.tags.books'), t('common.tags.ebooks'), t('common.tags.free'), t('common.tags.archive')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_ACADEMIC_TEXTS} />
@@ -210,24 +199,24 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://www.etera.ee/'}
-          name={'ETERA'}
-          text={'Tallinna Ülikooli Akadeemilise Raamatukogu e-raamatukogu, kust leiab nii lõputöid kui ka vanemaid digiteeritud ajalehti ja raamatuid. Kõik teavikud on tasuta loetavad, kuid mõne lugemiseks on tarvis olla Tallinna Ülikooli või akadeemilise raamatukogu sisevõrgus.'}
+          name={t('links.names.etera')}
+          text={t('links.descriptions.etera')}
           image={IMAGES.etera}
-          tags={['lõputööd', 'õpikud', 'ajalehed', 'ajakirjad', 'raamatud', 'tasuta', 'arhiiv']} />
+          tags={[t('common.tags.theses'), t('common.tags.textbooks'), 'ajalehed', t('common.tags.magazines'), t('common.tags.books'), t('common.tags.free'), t('common.tags.archive')]} />
 
         <SingleLink
           siteLink={'https://digikogu.taltech.ee/'}
-          name={'TalTechi digikogu'}
-          text={'Tallinna Tehnikaülikooli raamatukogu digikogu, mis sisaldab suuresti TalTechis kaitstud lõputöid, kuid ka muid ülikooliga seotud publikatsioone ja õppetööks vajalikke õpikuid. Kõik teavikud on tasuta kättesaadavad, kuid mõne lugemiseks on tarvis olla TalTechi raamatukogu sisevõrgus.'}
+          name={t('links.names.taltech')}
+          text={t('links.descriptions.taltech')}
           image={IMAGES.taltech}
-          tags={['lõputööd', 'õpikud', 'ajakirjad', 'tasuta', 'arhiiv']} />
+          tags={[t('common.tags.theses'), t('common.tags.textbooks'), t('common.tags.magazines'), t('common.tags.free'), t('common.tags.archive')]} />
 
         <SingleLink
           siteLink={'https://dspace.ut.ee/'}
-          name={'DSpace'}
-          text={'Tartu Ülikooli raamatukogu digitaalne arhiiv, mis sisaldab nii lõputöid kui ka digiteeritud raamatuid ajakirju ja käsikirju. Arhiivist leitu on tasuta loetav ja allalaaditav.'}
+          name={'ADA'}
+          text={t('links.descriptions.dspace')}
           image={IMAGES.tu}
-          tags={['lõputööd', 'õpikud', 'raamatud', 'ajakirjad', 'tasuta', 'arhiiv']} />
+          tags={[t('common.tags.theses'), t('common.tags.textbooks'), t('common.tags.books'), t('common.tags.magazines'), t('common.tags.free'), t('common.tags.archive')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_AUDIOVISUAL_MEDIA} />
@@ -245,52 +234,52 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://jupiter.err.ee/video'}
-          name={'Jupiter'}
-          text={'Eesti Rahvusringhäälingu videoportaal, kust võib leida nii eestikeelseid kui ka eestikeelsete subtiitritega välismaiseid filme, sarju ja telesaateid. Lisaks on lehel võimalik otse vaadata ETV-d, ETV2-te ja ETV+. Keskkond on tasuta, kuid mõne video vaatamiseks tuleb sisse logida.'}
+          name={t('links.names.jupiter')}
+          text={t('links.descriptions.jupiter')}
           image={IMAGES.jupiter}
-          tags={['televisioon', 'tasuta', 'saated', 'sarjad', 'filmid']} />
+          tags={[t('common.tags.television'), t('common.tags.free'), t('common.tags.shows'), t('common.tags.series'), t('common.tags.films')]} />
 
         <SingleLink
           siteLink={'https://lasteekraan.err.ee/'}
-          name={'Lasteekraan'}
-          text={'Tegu on Eesti Rahvusringhäälingu lastelehega, kus pakutakse mitmete multikate, lastesaadete ja mängude kõrval ka eestikeelseid audioraamatuid. Keskkond on kõigile tasuta, kuid mõne videosisu vaatamiseks peab sisse logima.'}
+          name={t('links.names.lasteekraan')}
+          text={t('links.descriptions.lasteekraan')}
           image={IMAGES.lasteekraan}
-          tags={['tasuta', 'lastele', 'audioraamatud', 'saated', 'sarjad', 'filmid']} />
+          tags={[t('common.tags.free'), t('common.tags.forkids'), t('common.tags.audiobooks'), t('common.tags.shows'), t('common.tags.series'), t('common.tags.films')]} />
 
         <SingleLink
           siteLink={'https://arhiiv.err.ee/'}
-          name={'ERR arhiiv'}
-          text={'Eesti Rahvusringhäälingu video- ja audioarhiiv, mis sisaldab vanemaid eestikeelseid filme, videosid, pilte ja raadiosaateid, kuid kuhu on koondatud ka Tallinna Ülikooli Balti Filmi- ja Meediakooli üliõpilaste loodud sisu. Keskkond on kõigile tasuta kättesaadav.'}
+          name={t('links.names.errarhiiv')}
+          text={t('links.descriptions.errarhiiv')}
           image={IMAGES.err_arhiiv}
-          tags={['tasuta', 'saated', 'sarjad', 'filmid', 'arhiiv']} />
+          tags={[t('common.tags.free'), t('common.tags.shows'), t('common.tags.series'), t('common.tags.films'), t('common.tags.archive')]} />
 
         <SingleLink
           siteLink={'https://arkaader.ee/landing/br/rHczO7kKnl'}
-          name={'Arkaader - Eesti filmi kodu'}
-          text={'Eesti Filmi Instituudi ja Rahvusarhiivi loodud keskkond, kus saab vaadata nii uusi kui ka vanu Eesti filme ning tutvuda Eesti filmiajalooga. Valikust leiab nii mängu-, dokumentaal- kui ka animafilme. Suur osa sisust on tasuta ja selle vaatamiseks pole vaja sisse logida.'}
+          name={t('links.names.arkaader')}
+          text={t('links.descriptions.arkaader')}
           image={IMAGES.arkaader}
-          tags={['filmid', 'tasuta', 'arhiiv']} />
+          tags={[t('common.tags.films'), t('common.tags.free'), t('common.tags.archive')]} />
 
         <SingleLink
           siteLink={'https://kanal2.postimees.ee/pluss/avaleht'}
-          name={'Kanal 2 veebi TV'}
-          text={'Kanal 2 veebikeskkond, kust on võimalik vaadata filme, saateid ja sarju. Lisaks on võimalik vaadata otse Kanal 2 telekanaleid. Tasuta on keskkonnas vaid mõningad eestimaised saated, kuid filmide, sarjade ja otsetelevisiooni vaatamine on tasuline.'}
+          name={t('links.names.kanal2')}
+          text={t('links.descriptions.kanal2')}
           image={IMAGES.kanal2}
-          tags={['televisioon', 'filmid', 'saated', 'sarjad', 'tasuline']} />
+          tags={[t('common.tags.television'), t('common.tags.films'), t('common.tags.shows'), t('common.tags.series'), t('common.tags.paidcontent')]} />
 
         <SingleLink
           siteLink={'https://play.tv3.ee/'}
-          name={'TV3 Play'}
-          text={'TV3 veebikeskkond, kust on kõigil võimalik tasuta vaadata mõningaid TV3 eetris olnud saateid, sarju ja filme. Selleks, et sisu vaadata tuleb lehel välja lülitada oma reklaamiblokeerija.'}
+          name={t('links.names.tv3play')}
+          text={t('links.descriptions.tv3play')}
           image={IMAGES.tv3play}
-          tags={['sarjad', 'saated', 'filmid', 'tasuta']} />
+          tags={[t('common.tags.series'), t('common.tags.shows'), t('common.tags.films'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://go3.tv/'}
-          name={'Go3'}
-          text={'TV3 tasuline veebikeskkond, kust on võimalik vaadata filme, sarju, saateid ja ka neid laenutada. Seal on võimalik otse vaadata ka erinevaid telekanaleid, mitte ainult neid, mis kuuluvad TV3 Gruppi. Keskkond toimib ka välismaal, kuid registreerudes on vaja esitada Eesti telefoninumber.'}
+          name={t('links.names.go3')}
+          text={t('links.descriptions.go3')}
           image={IMAGES.go3}
-          tags={['sarjad', 'saated', 'filmid', 'videolaenutus', 'tasuline', 'televisioon']} />
+          tags={[t('common.tags.series'), t('common.tags.shows'), t('common.tags.films'), t('common.tags.videorental'), t('common.tags.paidcontent'), t('common.tags.television')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_RADIO_AUDIO_PODCASTS} />
@@ -301,52 +290,52 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://r4.err.ee/1011175/keelekodi-urok-jestonskogo-jazyka'}
-          name={'Keelekõdi'}
-          text={'Raadio 4 taskuhääling vene emakeelega keeleõppijatele. Õpetatakse eesti keele grammatikat ja väljendeid.'}
+          name={t('links.names.keelekodi')}
+          text={t('links.descriptions.keelekodi')}
           image={IMAGES.r4}
-          tags={['taskuhääling']} />
+          tags={[t('common.tags.podcast')]} />
 
         <SingleLink
-          siteLink={'https://podcastid.ee/eesti-podcastid-kategooriatena/'}
-          name={'Eesti podcastid'}
-          text={'Keskkond koondab erinevatel platvormidel avaldatud eestikeelseid taskuhäälinguid ja jagab need temaatilistesse kategooriatesse.'}
+          siteLink={'https://podcastid.ee/'}
+          name={t('links.names.eestiraadiojapodcastid')}
+          text={t('links.descriptions.eestipodcastid')}
           image={IMAGES.podcastid}
-          tags={['taskuhääling']} />
+          tags={[t('common.tags.podcast')]} />
 
         <SingleLink
           siteLink={'https://vikerraadio.err.ee/'}
-          name={'Vikerraadio'}
-          text={'Eesti Rahvusringhäälingu raadiojaam, kust kuuleb lisaks muusikale ka mitmeid kultuuri- ja vestlussaateid.'}
+          name={t('links.names.vikerraadio')}
+          text={t('links.descriptions.vikerraadio')}
           image={IMAGES.vikerraadio}
-          tags={['raadio']} />
+          tags={[t('common.tags.radio')]} />
 
         <SingleLink
           siteLink={'https://r2.err.ee/'}
-          name={'Raadio 2'}
-          text={'Eesti Rahvusringhäälingu raadiokanal, kus mängitakse rohkelt uut muusikat nii Eestist kui ka välismaalt. Lisaks on eetris ka rohkelt vestlussaateid.'}
+          name={t('links.names.raadiokaks')}
+          text={t('links.descriptions.raadiokaks')}
           image={IMAGES.raadio2}
-          tags={['raadio']} />
+          tags={[t('common.tags.radio')]} />
 
         <SingleLink
-          siteLink={'https://sky.ee/tag/skyplus/#SkyPlus'}
-          name={'SkyPlus'}
-          text={'Sky Media meelelahutuslik raadiokanal, kus on rohkelt muusikat, kuid ka raadiomänge ja vestlussaateid. Sky muusikaportaali lehel on ka linke teistele sama konsortsiumi raadiokanalitele ja taskuhäälingutele. Lisaks on seal ka mitmeid meelelahutuslikke uudiseid nii Eestist kui ka välismaalt.'}
+          siteLink={'https://skyplus.sky.ee/'}
+          name={t('links.names.skyplus')}
+          text={t('links.descriptions.skyplus')}
           image={IMAGES.sky}
-          tags={['raadio', 'uudised', 'taskuhääling']} />
+          tags={[t('common.tags.radio'), t('common.tags.news'), t('common.tags.podcast')]} />
 
         <SingleLink
           siteLink={'https://kuku.postimees.ee/'}
-          name={'Kuku raadio'}
-          text={'Rohkelt uudiseid, päevakajalisi vestlussaateid ja veidike muusikat sisaldav raadiokanal.'}
+          name={t('links.names.kukuraadio')}
+          text={t('links.descriptions.kukuraadio')}
           image={IMAGES.kukuraadio}
-          tags={['raadio', 'uudised']} />
+          tags={[t('common.tags.radio'), t('common.tags.news')]} />
 
         <SingleLink
           siteLink={'https://jupiter.err.ee/raadioteater'}
-          name={'Raadioteater'}
-          text={'Eesti Rahvusringhäälingu kuuldemängude kogumik, mis sisaldab mitmetes raadiokanalites esitatud järjejutte ja raadioteatri etendusi, kuid ka vestlussaateid eesti keele ja sugulaskeelte teemadel.'}
+          name={t('links.names.raadioteater')}
+          text={t('links.descriptions.raadioteater')}
           image={IMAGES.jupiter}
-          tags={['kuuldemäng', 'järjejutt']} />
+          tags={[t('common.tags.radioshow'), t('common.tags.serial')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_LEARNING_RESOURCES} />
@@ -364,66 +353,94 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://sonaveeb.ee/learn'}
-          name={'Sõnaveebi keeleõpe'}
-          text={'Eesti Keele Instituudi keeleõppematerjalide lehekülg Sõnaveebis, millest saavad kasu nii algajad keeleõppijad kui ka emakeelekõnelejad. Lehekülg sisaldab muuhulgas piltsõnastikku, kasulikke fraase ja põhilisi õigekirjareegleid, kuid õpetatakse ka vormistama tabeleid ja loetelusid või e-kirju ja avaldusi.'}
+          name={t('links.names.sonaveebikeeleope')}
+          text={t('links.descriptions.sonaveebikeeleope')}
           image={IMAGES.sonaveeb}
-          tags={['õigekiri', 'vormistus', 'algaja keeleõppija', 'õppematerjal', 'tasuta']} />
+          tags={[t('common.tags.spelling'), t('common.tags.design'), t('common.tags.beginnerlanguagelearner'), t('common.tags.studymaterial'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://eki.ee/teatmik/'}
-          name={'EKI Teatmik'}
-          text={'Eesti õigekeelsuskäsiraamat, mis sisaldab mitmesugust teavet tänapäeva eesti keele kohta, sh keelenõuandeid, seisukohavõtte, loendeid jm.'}
+          name={t('links.names.ekiteatmik')}
+          text={t('links.descriptions.ekiteatmik')}
           image={IMAGES.eki}
-          tags={['õppematerjal', 'õigekiri', 'vormistus', 'tasuta']} />
+          tags={[t('common.tags.studymaterial'), t('common.tags.spelling'), t('common.tags.design'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://www.taskutark.ee/aine/eesti-keel/'}
-          name={'Taskutark'}
-          text={'Õppematerjalid ja harjutused, mis on jaotatud erinevate kooliastmete, klasside ja õppeainete kaupa. Eesti keele materjalide seast võib õppida nii keele- kui ka vormistusreegleid ja testida oma teadmisi. Algklassidele mõeldud materjalid on igati sobivad ka algajale keeleõppijale.'}
+          name={t('links.names.taskutark')}
+          text={t('links.descriptions.taskutark')}
           image={IMAGES.taskutark}
-          tags={['õppematerjal', 'harjutus', 'õigekiri', 'vormistus', 'tasuta', 'tasuline']} />
+          tags={[t('common.tags.studymaterial'), t('common.tags.exercise'), t('common.tags.spelling'), t('common.tags.design'), t('common.tags.free'), t('common.tags.paidcontent')]} />
 
         <SingleLink
           siteLink={'https://e-koolikott.ee/'}
-          name={'E-koolikott'}
-          text={'Rohkelt digitaalseid õppematerjale ja harjutusi sisaldav keskkond, kus on õppematerjalid jaotatud kooliastmete järgi. Sealt võib leida õppevara nii eesti emakeelega õpilastele kui ka eesti keelt teise keelena kõnelevatele õppijatele. Osa materjale on lehele vistutatud ja neid on võimalik kohe eKoolikotis teha, kuid osa on esitatud linkidena teistele lehtedele või töölehena allalaaditavad.'}
+          name={t('links.names.ekoolikott')}
+          text={t('links.descriptions.ekoolikott')}
           image={IMAGES.ekoolikott}
-          tags={['õppematerjal', 'harjutus', 'tasuta']} />
+          tags={[t('common.tags.studymaterial'), t('common.tags.exercise'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://www.opiq.ee/Search/Kits?searchPhrase=&CurriculumGroup=&classcourse=&subject=Estonian&publishinghouse=&package=&language=&sortingorder=LanguageFirst'}
-          name={'Opiq'}
-          text={'E-õpikute kogumik, mis sisaldab mitme erineva õppeaine jaoks loodud sisu. Eesti keele õpikutest leiad nii õppematerjale kui ka nende juurde käivaid harjutusi. Kooliõpilastele, kel on eKooli või Stuudiumi konto, on Opiq üldjuhul tasuta, kuid erakasutajale on Opiq-u kasutamine kuutasuline, kusjuures tasuta tutvumiseks on tihtipeale kättesaadav esimene peatükk.'}
+          name={t('links.names.opiq')}
+          text={t('links.descriptions.opiq')}
           image={IMAGES.opiq}
-          tags={['õpikud', 'tasuta', 'tasuline', 'õppematerjal', 'harjutus']} />
+          tags={[t('common.tags.textbooks'), t('common.tags.free'), t('common.tags.paidcontent'), t('common.tags.studymaterial'), t('common.tags.exercise')]} />
 
         <SingleLink
-          siteLink={'https://eis.ekk.edu.ee/eis/lahendamine?rid=13177091685934061&sort=ylesanne.id&psize=&id=&aine=E&aste=&kvaliteet=&teema=&alateema=&ylkogu_id=&testiliik=&keeletase=&lang=&kysimus=&otsi=1'}
-          name={'EISi eesti keele tasemetestid'}
-          text={'Siit leiad õppeainete kaupa jaotatud eksamiülesannete kogumiku. Harjutusi on kõigil võimalik teha tasuta ja sisse logimata.'}
+          siteLink={'https://eis.harno.ee/'}
+          name={t('links.names.eisi')}
+          text={t('links.descriptions.eisi')}
           image={IMAGES.eis}
-          tags={['harjutus', 'tasuta', 'eksam']} />
+          tags={[t('common.tags.exercise'), t('common.tags.free'), t('common.tags.exam')]} />
 
         <SingleLink
           siteLink={'http://web.meis.ee/testest/goto.php?target=root_1&client_id=integratsioon'}
-          name={'Eesti keele tasemetestid'}
-          text={'Siit leiad näidisülesandeid, mis aitavad sul eesti keele tasemeeksamiks ette valmistuda. Lehelt leiad nii automaatse tagasisidega kui ka tagasisideta teste, mis annavad aimu tasemeeksami ja selle ülesannete ülesehitusest.'}
+          name={t('links.names.tasemetestid')}
+          text={t('links.descriptions.tasemetestid')}
           image={IMAGES.eesti_k_tasemetestid}
-          tags={['harjutus', 'tasuta', 'eksam']} />
+          tags={[t('common.tags.exercise'), t('common.tags.free'), t('common.tags.exam')]} />
 
         <SingleLink
           siteLink={'http://keeleabi.eki.ee/?leht=11'}
-          name={'EKI keelenõuande testid'}
-          text={'Eesti keele teadmisi kontrollivad valikvastustega testid.'}
+          name={t('links.names.ekikeelenouande')}
+          text={t('links.descriptions.ekikeelenouande')}
           image={IMAGES.eki}
-          tags={['harjutus', 'tasuta']} />
+          tags={[t('common.tags.exercise'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://www.tandm.ee/harjutused/'}
-          name={'Tandm'}
-          text={'Vene emakeelega õppijatele suunatud keskkond, kus on võimalik leida tasemeeksami näidiseid ja õppida nii sõnavara kui ka grammatikat.'}
+          name={t('links.names.tandm')}
+          text={t('links.descriptions.tandm')}
           image={IMAGES.tandm}
-          tags={['harjutus', 'õppematerjal', 'eksam', 'tasuta']} />
+          tags={[t('common.tags.exercise'), t('common.tags.studymaterial'), t('common.tags.exam'), t('common.tags.free')]} />
+
+        <SingleLink
+          siteLink={'https://puskiniuulits-keel.weebly.com/'}
+          name={t('links.names.puskiniuulits')}
+          text={t('links.descriptions.puskiniuulits')}
+          image={IMAGES.puskini_uulits}
+          tags={[t('common.tags.studymaterial'), t('common.tags.free'), t('common.tags.computer')]} />
+
+        <SingleLink
+          siteLink={'https://www.nutilugemik.ee/'}
+          name={t('links.names.nutilugemik')}
+          text={t('links.descriptions.nutilugemik')}
+          image={IMAGES.nutilugemik}
+          tags={[t('common.tags.studymaterial'), t('common.tags.exercise'), t('common.tags.forkids'), t('common.tags.free')]} />
+
+        <SingleLink
+          siteLink={'https://eestikeel.eu/'}
+          name={t('links.names.eestikeel')}
+          text={t('links.descriptions.eestikeel')}
+          image={IMAGES.eestikeel}
+          tags={[t('common.tags.studymaterial'), t('common.tags.exercise'), t('common.tags.free')]} />
+
+        <SingleLink
+          siteLink={'https://kuulamineonkuld.ee/'}
+          name={t('links.names.kuulamineonkuld')}
+          text={t('links.descriptions.kuulamineonkuld')}
+          image={IMAGES.raagimine_hobe_kuulamine_kuld}
+          tags={[t('common.tags.studymaterial'), t('common.tags.exercise'), t('common.tags.forkids'), t('common.tags.free')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_LANGUAGE_LEARNING_GAMES} />
@@ -433,39 +450,39 @@ export default function Links() {
         </Box>
 
         <SingleLink
-          siteLink={'https://k44nuk.ee/'}
-          name={'Käänuk'}
-          text={'Mäng, mis õpetab sihitist õigesti kasutama, esitades mängijale lühikesi valikvastustega täidetavaid koomikseid. Mänguga käib kaasas ka EKI sihitisesõnastik.'}
+          siteLink={'http://k44nuk.ee/'}
+          name={t('links.names.kaanuk')}
+          text={t('links.descriptions.kaanuk')}
           image={IMAGES.kaanuk}
-          tags={['mäng', 'arvuti', 'tasuta']} />
+          tags={[t('common.tags.game'), t('common.tags.computer'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://play.google.com/store/apps/details?id=com.AblasAlpa.AlpaOnUnity&hl=en_US&gl=US'}
-          name={'ALPA Kids'}
-          text={'Eestikeelsed digiõppemängud, mis sobivad eriti lastele või algajatele keeleõppijatele. Teenus on saadaval vaid nutiseadmes ja on tasuline, kuid seevastu reklaamivaba.'}
+          name={t('links.names.alpakids')}
+          text={t('links.descriptions.alpakids')}
           image={IMAGES.alpakids}
-          tags={['tasuline', 'mäng', 'nutiseade', 'lastele']} />
+          tags={[t('common.tags.paidcontent'), t('common.tags.game'), t('common.tags.smartdevice'), t('common.tags.forkids')]} />
 
         <SingleLink
           siteLink={'http://www11.edu.fi/retki_viroon/'}
-          name={'Retk Eestisse'}
-          text={'Eesti kultuuri tutvustav keelemäng algkooliõpilastele või algajatele keeleõppijatele. Mängija saab külastada kaardil mitut Eesti linna, tutvuda kohaliku kultuuriga, mängida minimänge ja teha õigekirjaharjutusi.'}
+          name={t('links.names.retkeestisse')}
+          text={t('links.descriptions.retkeestisse')}
           image={IMAGES.retkeestisse}
-          tags={['tasuta', 'mäng', 'arvuti', 'harjutus', 'lastele']} />
+          tags={[t('common.tags.free'), t('common.tags.game'), t('common.tags.computer'), t('common.tags.exercise'), t('common.tags.forkids')]} />
 
         <SingleLink
           siteLink={'https://sonaveeb.ee/games'}
-          name={'Sõnaveebi keelemängud'}
-          text={'Sõnaveebi keeleõppemängud, millest osad on sobilikud kõigile keeleõppijatele, osad aga vene emakeelega õppijatele. Mängudes tuleb hinnata, kas tegu on eestikeelse sõnaga või leida, kumb esitatud sõnapaaridest on üksteisele sarnasemad.'}
+          name={t('links.names.sonaveebikeelemangud')}
+          text={t('links.descriptions.sonaveebikeelemangud')}
           image={IMAGES.sonaveeb}
-          tags={['tasuta', 'mäng', 'arvuti', 'nutiseade']} />
+          tags={[t('common.tags.free'), t('common.tags.game'), t('common.tags.computer'), t('common.tags.smartdevice')]} />
 
         <SingleLink
           siteLink={'https://keeleressursid.ee/et/keelemangud'}
-          name={'Keeleressursside keskuse "Keelemängud"'}
-          text={'Keeleressursside keskuse koondatud keelemängude loetelu. Mängi näiteks sõnaseletusmängu Alias või loo lõbusaid anagramme oma nimest anagrammimasinaga.'}
+          name={t('links.names.keeleressmangud')}
+          text={t('links.descriptions.keeleressmangud')}
           image={IMAGES.ekrk}
-          tags={['tasuta', 'mäng', 'arvuti']} />
+          tags={[t('common.tags.free'), t('common.tags.game'), t('common.tags.computer')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_LEARNING_ENVIRONMENTS_AND_COURSES} />
@@ -483,38 +500,52 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://keeleklikk.ee/'}
-          name={'Keeleklikk ja Keeletee'}
-          text={'Tasuta eesti keele veebikursused algajatele ja juba edasijõudnud õppijatele, kättesaadavad nii vene kui ka inglise keeles. Keskkonnas on nii videopõhiseid õppematerjale kui ka automaatse tagasisidega harjutusi. Lisaks on õppijatel võimalik saada vahetut tagasisidet kirjutades päris eesti keele õpetajale.'}
+          name={t('links.names.keeleklikkjaKeeleteejaKeelelend')}
+          text={t('links.descriptions.keeleklikk')}
           image={IMAGES.keelekliki_logo}
-          tags={['e-kursus', 'tasuta', 'keeleõppekeskkond', 'arvuti', 'nutiseade']} />
+          tags={[t('common.tags.ecourse'), t('common.tags.free'), t('common.tags.languagelearningenvironment'), t('common.tags.computer'), t('common.tags.smartdevice')]} />
 
         <SingleLink
           siteLink={'https://speakly.me/'}
-          name={'Speakly'}
-          text={'Tasuline keeleõppekeskkond, kus saab õppida statistiliselt kõige olulisemaid eesti keele sõnu ja lauseid. Selleks on keskkonnas nii lugemis-, kuulamis-, rääkimis-, kui ka kirjutamisülesandeid.'}
+          name={t('links.names.speakly')}
+          text={t('links.descriptions.speakly')}
           image={IMAGES.speakly}
-          tags={['tasuline', 'keeleõppekeskkond', 'arvuti', 'nutiseade']} />
+          tags={[t('common.tags.paidcontent'), t('common.tags.languagelearningenvironment'), t('common.tags.computer'), t('common.tags.smartdevice')]} />
 
         <SingleLink
-          siteLink={'https://walktalk.ee/'}
-          name={'WalkTalk'}
-          text={'Asukohapõhine keeleõpperakendus, mis aitab õppijal omandada väljendeid, mida just neis kohtades, nt poes, tänaval või kohvikus vaja võiks minna. Keskkond on saadaval vaid nutiseadmes ja on tasuline.'}
+          siteLink={'https://www.huntlab.ee/reading/walktalk-a-new-approach-to-learning-estonian'}
+          name={t('links.names.walktalk')}
+          text={t('links.descriptions.walktalk')}
           image={IMAGES.walktalk}
-          tags={['tasuline', 'nutiseade', 'keeleõppekeskkond']} />
+          tags={[t('common.tags.paidcontent'), t('common.tags.smartdevice'), t('common.tags.languagelearningenvironment')]} />
 
         <SingleLink
           siteLink={'https://multikey.app/'}
-          name={'Multikey'}
-          text={'Suhtluspõhine tasuta keeleõppekeskkond, mis viib kokku erinevate emakeeltega keeleõppijad ja võimaldab neil õpitavaid keeli harjutada. Keskkonnas leiad lisaks suhtlusvõimalustele ka linke üritustele, kus keeleõppijad vahetult kokku saavad.'}
+          name={t('links.names.multikey')}
+          text={t('links.descriptions.multikey')}
           image={IMAGES.multikey}
-          tags={['tasuta', 'nutiseade', 'keeleõppekeskkond', 'suhtlus']} />
+          tags={[t('common.tags.free'), t('common.tags.smartdevice'), t('common.tags.languagelearningenvironment'), t('common.tags.communication')]} />
 
         <SingleLink
           siteLink={'https://languagedrops.com/'}
-          name={'Drops'}
-          text={'Visuaalne ja mänguline keeleõppekeskkond, kus rõhk on suuresti õpitava keele sõnade treenimisel ja nende sidumisel mälus vastava pildiga. Keskkond on kasutatav nii arvutis kui ka nutiseadmes. Tasuline versioon on reklaamivaba ja piiramatu mänguajaga.'}
+          name={t('links.names.drops')}
+          text={t('links.descriptions.drops')}
           image={IMAGES.drops}
-          tags={['tasuta', 'tasuline', 'nutiseade', 'arvuti', 'keeleõppekeskkond']} />
+          tags={[t('common.tags.free'), t('common.tags.paidcontent'), t('common.tags.smartdevice'), t('common.tags.computer'), t('common.tags.languagelearningenvironment')]} />
+
+        <SingleLink
+          siteLink={'https://www.facebook.com/groups/raagiminuga/?locale=et_EE'}
+          name={t('links.names.raagiminuga')}
+          text={t('links.descriptions.raagiminuga')}
+          image={IMAGES.multikey}
+          tags={[t('common.tags.communication'), t('common.tags.free')]} />
+
+        <SingleLink
+          siteLink={'https://koneravi.ee/'}
+          name={t('links.names.koneravi')}
+          text={t('links.descriptions.koneravi')}
+          image={IMAGES.koneravi}
+          tags={[t('common.tags.languagelearningenvironment'), t('common.tags.forkids'), t('common.tags.computer'), t('common.tags.free'), t('common.tags.paidcontent')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_LANGUAGE_COURSES} />
@@ -525,38 +556,38 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://yleilmakool.ee/oppetoo/'}
-          name={'Üleilmakool'}
-          text={'Kindlal ajal toimuvad eestikeelsed e-kursused Moodle-i keskkonnas. Lisaks eesti keele kursustele on lehelt leitavad ka mõningate teiste õppeainete kursused nii kooliõpilastele kui ka täiskasvanutele. Kursustele saab tasuta registreeruda, kuid individuaaltunnid õpetajaga on tasulised.'}
+          name={t('links.names.uleilmakool')}
+          text={t('links.descriptions.uleilmakool')}
           image={IMAGES.yleilmakool}
-          tags={['e-kursus', 'tasuta', 'tasuline', 'suhtlus']} />
-
-        <SingleLink
-          siteLink={'http://eestikeel.ee/'}
-          name={'Eesti keele kursus lastele'}
-          text={'Tasuta e-kursus eesti emakeelega lastele. Kursusel saab teha erinevaid eestikeelseid harjutusi, täita lapsevanema väljaprinditud töölehti kui ka kuulata eestikeelseid laule ja vaadata multifilme.'}
-          image={IMAGES.eesti_keel}
-          tags={['e-kursus', 'tasuta', 'lastele']} />
+          tags={[t('common.tags.ecourse'), t('common.tags.free'), t('common.tags.paidcontent'), t('common.tags.communication')]} />
 
         <SingleLink
           siteLink={'https://integratsioon.ee/eesti-keele-kohvikud'}
-          name={'Keelekohvikud'}
-          text={'Integratsiooni Sihtasutuse korraldatavad keelekohvikud, kus avaneb keeleõppijatel võimalus teistega vahetult eesti keeles suhelda ja nii keelt praktiliselt õppida.'}
+          name={t('links.names.keelekohv')}
+          text={t('links.descriptions.keelekohv')}
           image={IMAGES.integratsioon_sa}
-          tags={['suhtlus', 'tasuta']} />
+          tags={[t('common.tags.communication'), t('common.tags.free')]} />
 
         <SingleLink
           siteLink={'https://ekkm.estinst.ee/eesti-keele-ope-valismaal/'}
-          name={'Eesti keel ja kultuur maailmas'}
-          text={'Integratsiooni Sihtasutuse korraldatavad keelekohvikud, kus avaneb keeleõppijatel võimalus teistega vahetult eesti keeles suhelda ja nii keelt praktiliselt õppida.'}
+          name={t('links.names.estkeelkult')}
+          text={t('links.descriptions.estkeelkult')}
           image={IMAGES.ekkm}
-          tags={['kursus']} />
+          tags={[t('common.tags.course')]} />
 
         <SingleLink
           siteLink={'https://www.tahela.com/'}
-          name={'Tahela'}
-          text={'Keskkonnas pakutakse nii tasulist eesti keele kursust individuaalsele või grupis õppijale kui ka tasuta õppevideosid ja keeleõppeharjutusi.'}
+          name={t('links.names.tahela')}
+          text={t('links.descriptions.tahela')}
           image={IMAGES.tahela}
-          tags={['e-kursus', 'suhtlus', 'tasuline', 'tasuta', 'õppematerjal', 'harjutus']} />
+          tags={[t('common.tags.ecourse'), t('common.tags.communication'), t('common.tags.paidcontent'), t('common.tags.free'), t('common.tags.studymaterial'), t('common.tags.exercise')]} />
+
+        <SingleLink
+          siteLink={'https://keeleweb2.ut.ee/'}
+          name={t('links.names.eestikeelejakultuurikursused')}
+          text={t('links.descriptions.eestikeelejakultuurikursused')}
+          image={IMAGES.eesti_keele_kultuuri_kursused}
+          tags={[t('common.tags.ecourse'), t('common.tags.studymaterial'), t('common.tags.exercise'), t('common.tags.free')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_FOR_TEACHERS} />
@@ -567,31 +598,38 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://leplanner.ee/et/'}
-          name={'LePlanner'}
-          text={'Teemapõhiste tunnistsenaariumite keskkond õpetajatele. Stsenaariumitega on kirjeldatud tundide ülesehitus, läbitavad teemad ja tehtavad harjutused. Lisaks on stsenaariumites välja toodud kui kaua aega igale tegevusele kulub ja kohati on lisatud ka linke vastavatele õppematerjalidele teistes keskkondades.'}
+          name={t('links.names.leplanner')}
+          text={t('links.descriptions.leplanner')}
           image={IMAGES.leplanner}
-          tags={['tunnistsenaariumid']} />
+          tags={[t('common.tags.classroomscenarios')]} />
 
         <SingleLink
           siteLink={'https://haridustehnoloogid.ee/blog/'}
-          name={'Ehtl'}
-          text={'Eesti Haridustehnoloogide Liidu digitöövahendite kogu, mis sisaldab hulgaliselt linke õppetöös kasutust leidvatele keskkondadele.'}
+          name={t('links.names.ehtl')}
+          text={t('links.descriptions.ehtl')}
           image={IMAGES.ehtl}
-          tags={['harjutuste loomine']} />
+          tags={[t('common.tags.creatingexercises')]} />
 
         <SingleLink
           siteLink={'https://pghtl.wordpress.com/e-abimehed/'}
-          name={'Pghtl'}
-          text={'Blogi, mis sisaldab muuhulgas hulgaliselt linke erinevat tüüpi keskkondadele, mida õppetöös kasutada.'}
+          name={t('links.names.pghtl')}
+          text={t('links.descriptions.pghtl')}
           image={IMAGES.pghtl}
-          tags={['harjutuste loomine']} />
+          tags={[t('common.tags.creatingexercises')]} />
 
         <SingleLink
           siteLink={'https://sonaveeb.ee/teacher-tools/#/home'}
-          name={'Sõnaveebi õpetaja tööriistad'}
-          text={'Eesti keele kui teise keele õpetajatele loodud tööriistad, mis on abiks tundide ülesehitamisel või õppematerjalide ja harjutuste loomisel. Sisu on jaotatud keeletasemete järgi ja tasemetel õpitavate teemade juures on toodud ka näiteid. Lisaks on lehel võimalik kirjutatud teksti taset ka hinnata ja selle põhjal õpilastele näidatavat teksti lihtsustada.'}
+          name={t('links.names.sonaveeboptooriistad')}
+          text={t('links.descriptions.sonaveeboptooriistad')}
           image={IMAGES.sonaveeb}
-          tags={['keeletasemed', 'tasemehinnang', 'eesti keel teise keelena', 'EKI']} />
+          tags={[t('common.tags.languagelevels'), t('common.tags.levelassessment'), t('common.tags.estonianasasecondlanguage'), 'EKI']} />
+
+        <SingleLink
+          siteLink={'https://tekstiks.ee/'}
+          name={t('links.names.tekstiks')}
+          text={t('links.descriptions.tekstiks')}
+          image={IMAGES.tekstiks}
+          tags={[t('common.tags.creatingexercises')]} />
 
         <Box>
           <div id={HashFragmentRouteConstants.LINKS_ESTONIAN_LANGUAGE_CORPORA} />
@@ -602,31 +640,31 @@ export default function Links() {
 
         <SingleLink
           siteLink={'https://korp.keeleressursid.ee/'}
-          name={'KORP'}
-          text={'Erinevaid eesti keele korpusi koondav korpuspäringukeskkond. Sealt võib leida nii tänapäevaseid kui ka ajaloolisi korpuseid ning otsida keeleõppijatele mõeldud lihtsaid lauseid ja õpikuid.'}
+          name={t('links.names.korp')}
+          text={t('links.descriptions.korp')}
           image={IMAGES.korp}
-          tags={['korpuspäring']} />
+          tags={[t('common.tags.corpusquery')]} />
 
         <SingleLink
           siteLink={'http://keeleveeb.ee/'}
-          name={'Keeleveeb'}
-          text={'Mitmekülgne keskkond, mis võimaldab otsida märksõnu kõigist väljatoodud sõnastikest ja korpustest. Lisaks eesti keele sõnastikele on valikus termini-, kooli-, ja tõlkesõnastikud. Välja on toodud ka viited välislehtedele ja eesti keele tarkvarale.'}
+          name={t('links.names.keeleveeb')}
+          text={t('links.descriptions.keeleveeb')}
           image={IMAGES.keeleveeb}
-          tags={['koondsõnastik', 'korpused', 'korpuspäring', 'terminisõnastik']} />
+          tags={[t('common.tags.concisedictionary'), t('common.tags.corpora'), t('common.tags.corpusquery'), t('common.tags.termdictionary')]} />
 
         <SingleLink
           siteLink={'https://skell.sketchengine.eu/#home'}
-          name={'SkeLL'}
-          text={'Keeleõppijatele mõeldud eestikeelsete näitelausete otsing Sketch Engine’is sisalduvast eesti keele ühendkorpusest 2017 ja eesti keele A1-C1 õpikute korpusest 2018. Siit leiab lisaks ka sarnased sõnad ja saab vaadata otsitava sõna tüüpilisi koosesinemisi.'}
+          name={t('links.names.skell')}
+          text={t('links.descriptions.skell')}
           image={IMAGES.skell}
-          tags={['korpuspäring', 'näitelaused', 'sõnavisand']} />
+          tags={[t('common.tags.corpusquery'), t('common.tags.examplesentences'), t('common.tags.worddesign')]} />
 
         <SingleLink
-          siteLink={'https://portaal.eki.ee/keelekogud.html'}
-          name={'EKI keelekogud'}
-          text={'Erinevate Eesti Keele Instituudi loodud korpuste loend.'}
+          siteLink={'https://eki.ee/keeletehnoloogia/keelekorpused/'}
+          name={t('links.names.ekikeelekogud')}
+          text={t('links.descriptions.ekikeelekogud')}
           image={IMAGES.eki}
-          tags={['korpused']} />
+          tags={[t('common.tags.corpora')]} />
       </ResponsiveDrawer>
     </div>
   );
